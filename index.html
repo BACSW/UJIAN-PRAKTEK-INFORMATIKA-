@@ -1,115 +1,386 @@
 
 <!DOCTYPE HTML>
-<html>
+<html lang="id">
 <head>
-  <title>UJIAN PRAKTIK INFORMATIKA</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UJIAN PRAKTIK INFORMATIKA - SPIDER-VERSE KEJAR 4</title>
   <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      /* Latar belakang Spider-Verse gelap dengan aksen merah-biru & pola jaring halus */
+      background-color: #090d16;
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(239, 68, 68, 0.28), transparent 40%),
+        radial-gradient(circle at 85% 25%, rgba(59, 130, 246, 0.28), transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(236, 72, 153, 0.22), transparent 45%),
+        repeating-radial-gradient(circle at center, transparent 0, transparent 38px, rgba(255, 255, 255, 0.04) 39px, transparent 40px);
+      color: #ffffff;
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+
+    .page-wrapper {
+      max-width: 1120px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    /* Badge & Judul Ala Komik Spider-Verse */
+    .spider-badge {
+      display: inline-block;
+      background: linear-gradient(90deg, #ef4444, #ec4899, #3b82f6);
+      padding: 6px 20px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      box-shadow: -3px 3px 0px #22d3ee, 3px -3px 0px #f43f5e;
+    }
+
+    .title {
+      font-family: 'Bangers', cursive;
+      font-size: 4.5rem;
+      letter-spacing: 6px;
+      color: #ffffff;
+      /* Efek glitch 3D Spider-Verse (Merah & Biru Cyan) */
+      text-shadow: -4px 3px 0px #ef4444, 4px -3px 0px #06b6d4, 0 8px 25px rgba(0, 0, 0, 0.7);
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 42px;
+    }
+
+    /* Kontainer Grid */
+    .grid-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    /* Gaya Dasar Kartu Profil */
+    .profile-card {
+      border-radius: 22px;
+      padding: 4px;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      position: relative;
+    }
+
+    .profile-card:hover {
+      transform: translateY(-10px) scale(1.03) rotate(-0.5deg);
+    }
+
+    .profile-table {
+      width: 100%;
+      height: 100%;
+      border-collapse: collapse;
+      border-radius: 18px;
+      overflow: hidden;
+      background-color: #0f172a;
+      /* Pola titik komik halus di dalam kartu */
+      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 14px 14px;
+    }
+
+    .profile-table td {
+      padding: 26px 20px;
+      text-align: center;
+    }
+
+    .profile-table a {
+      text-decoration: none;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .spider-role {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 999px;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    .profile-table h3 {
+      font-family: 'Bangers', cursive;
+      font-size: 2.1rem;
+      letter-spacing: 2.5px;
+      text-transform: capitalize;
+      margin: 0;
+    }
+
+    .profile-table img {
+      width: 130px;
+      height: 130px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid #ffffff;
+      transition: transform 0.35s ease;
+      background-color: #1e293b;
+    }
+
+    .profile-card:hover img {
+      transform: scale(1.08) rotate(3deg);
+    }
+
+    .cta-text {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-top: 4px;
+    }
+
+    /* ===============================================
+       WARNA KHUSUS MASING-MASING KARAKTER SPIDER-VERSE
+       =============================================== */
+
+    /* 1. Bellinda - Classic Spider-Man (Merah & Biru Klasik) */
+    .peter-parker {
+      background: linear-gradient(135deg, #ef4444, #2563eb, #dc2626);
+      box-shadow: 0 10px 28px rgba(239, 68, 68, 0.35);
+    }
+    .peter-parker:hover {
+      box-shadow: -5px 5px 0px #3b82f6, 5px -5px 0px #ef4444, 0 18px 35px rgba(239, 68, 68, 0.55);
+    }
+    .peter-parker .profile-table {
+      background-color: #1e1b4b;
+      background-image: linear-gradient(180deg, rgba(185, 28, 28, 0.55), rgba(30, 58, 138, 0.85));
+    }
+    .peter-parker .spider-role {
+      background: linear-gradient(90deg, #ef4444, #2563eb);
+    }
+    .peter-parker img {
+      border-color: #ef4444;
+      box-shadow: 0 0 20px rgba(59, 130, 246, 0.75);
+    }
+
+    /* 2. Choerunnisa - Spider-Gwen / Ghost-Spider (Pink Magenta, Putih & Cyan) */
+    .spider-gwen {
+      background: linear-gradient(135deg, #ec4899, #22d3ee, #f8fafc);
+      box-shadow: 0 10px 28px rgba(236, 72, 153, 0.35);
+    }
+    .spider-gwen:hover {
+      box-shadow: -5px 5px 0px #22d3ee, 5px -5px 0px #ec4899, 0 18px 35px rgba(236, 72, 153, 0.6);
+    }
+    .spider-gwen .profile-table {
+      background-image: linear-gradient(180deg, rgba(157, 23, 77, 0.65), rgba(15, 23, 42, 0.92));
+    }
+    .spider-gwen .spider-role {
+      background: linear-gradient(90deg, #ec4899, #06b6d4);
+    }
+    .spider-gwen img {
+      border-color: #f472b6;
+      box-shadow: 0 0 20px rgba(34, 211, 238, 0.75);
+    }
+
+    /* 3. Alvanny - Miles Morales (Hitam, Merah Neon & Oranye Grafiti) */
+    .miles-morales {
+      background: linear-gradient(135deg, #f43f5e, #111827, #fb923c);
+      box-shadow: 0 10px 28px rgba(244, 63, 94, 0.35);
+    }
+    .miles-morales:hover {
+      box-shadow: -5px 5px 0px #fb923c, 5px -5px 0px #f43f5e, 0 18px 35px rgba(244, 63, 94, 0.65);
+    }
+    .miles-morales .profile-table {
+      background-image: linear-gradient(180deg, rgba(24, 24, 27, 0.92), rgba(136, 19, 55, 0.75));
+    }
+    .miles-morales .spider-role {
+      background: linear-gradient(90deg, #e11d48, #f97316);
+    }
+    .miles-morales img {
+      border-color: #fb7185;
+      box-shadow: 0 0 20px rgba(249, 115, 22, 0.7);
+    }
+
+    /* 4. Shopiani - Spider-Man 2099 (Biru Cyber, Ungu & Merah Laser) */
+    .spider-2099 {
+      background: linear-gradient(135deg, #3b82f6, #ef4444, #6366f1);
+      box-shadow: 0 10px 28px rgba(59, 130, 246, 0.4);
+    }
+    .spider-2099:hover {
+      box-shadow: -5px 5px 0px #ef4444, 5px -5px 0px #38bdf8, 0 18px 35px rgba(59, 130, 246, 0.65);
+    }
+    .spider-2099 .profile-table {
+      background-image: linear-gradient(180deg, rgba(29, 78, 216, 0.65), rgba(15, 23, 42, 0.94));
+    }
+    .spider-2099 .spider-role {
+      background: linear-gradient(90deg, #2563eb, #dc2626);
+    }
+    .spider-2099 img {
+      border-color: #38bdf8;
+      box-shadow: 0 0 20px rgba(239, 68, 68, 0.75);
+    }
+
+    /* 5. Suryani - Iron Spider (Merah Metalik & Emas) */
+    .iron-spider {
+      background: linear-gradient(135deg, #f59e0b, #dc2626, #fbbf24);
+      box-shadow: 0 10px 28px rgba(245, 158, 11, 0.35);
+    }
+    .iron-spider:hover {
+      box-shadow: -5px 5px 0px #fbbf24, 5px -5px 0px #dc2626, 0 18px 35px rgba(245, 158, 11, 0.65);
+    }
+    .iron-spider .profile-table {
+      background-image: linear-gradient(180deg, rgba(153, 27, 27, 0.78), rgba(69, 26, 3, 0.92));
+    }
+    .iron-spider .spider-role {
+      background: linear-gradient(90deg, #dc2626, #f59e0b);
+    }
+    .iron-spider img {
+      border-color: #fbbf24;
+      box-shadow: 0 0 20px rgba(251, 191, 36, 0.8);
+    }
+
+    /* 6. Widhya - Spider-Punk / Hobie Brown (Ungu Neon, Kuning & Magenta) */
+    .spider-punk {
+      background: linear-gradient(135deg, #a855f7, #facc15, #ec4899);
+      box-shadow: 0 10px 28px rgba(168, 85, 247, 0.35);
+    }
+    .spider-punk:hover {
+      box-shadow: -5px 5px 0px #facc15, 5px -5px 0px #a855f7, 0 18px 35px rgba(168, 85, 247, 0.65);
+    }
+    .spider-punk .profile-table {
+      background-image: linear-gradient(180deg, rgba(88, 28, 135, 0.82), rgba(15, 23, 42, 0.94));
+    }
+    .spider-punk .spider-role {
+      background: linear-gradient(90deg, #9333ea, #eab308);
+    }
+    .spider-punk img {
+      border-color: #facc15;
+      box-shadow: 0 0 20px rgba(217, 70, 239, 0.8);
+    }
+  </style>
 </head>
 <body>
 
-
   <div class="page-wrapper">
+    <div class="spider-badge">🕸️ Welcome to the Spider-Verse 🕸️</div>
     <h1 class="title">KEJAR 4</h1>
-    <h2>Anggota</h2>
-
+    <h2 class="subtitle">Spider-Squad Anggota</h2>
 
     <!-- Kontainer utama untuk mengatur tata letak grid -->
     <div class="grid-container">
 
-
-      <!-- Profil 1 -->
-      <div class="profile-card">
+      <!-- Profil 1: Peter Parker -->
+      <div class="profile-card peter-parker">
         <table class="profile-table">
           <tr>
             <td>
               <a href="bellinda.html">
+                <span class="spider-role">🕷️ Spider-Man</span>
                 <h3>1. Bellinda</h3>
-                <img src="https://drive.google.com/thumbnail?id=1IXKEZpSS94N1WEubPzxSs1ZrFM20Vjuu&sz=w100" alt="Gambar dari Google Drive" style="max-width: 100%; height: auto;">
+                <img src="https://drive.google.com/thumbnail?id=1IXKEZpSS94N1WEubPzxSs1ZrFM20Vjuu&sz=w100" alt="Bellinda - Spider-Man">
+                <span class="cta-text">Buka Profil →</span>
               </a>
             </td>
           </tr>
         </table>
       </div>
 
-
-      <!-- Profil 2 -->
-      <div class="profile-card">
+      <!-- Profil 2: Spider-Gwen -->
+      <div class="profile-card spider-gwen">
         <table class="profile-table">
           <tr>
             <td>
               <a href="choerunnisa.html">
-              <h3>2. choerunnisa</h3>
-              <img src="https://drive.google.com/thumbnail?id=10009pijnf_G2eS_qS49aboQMXrVU8tKY&sz=w100" alt="Gambar dari Google Drive" style="max-width: 100%; height: auto;">
+                <span class="spider-role">🕸️ Spider-Gwen</span>
+                <h3>2. Choerunnisa</h3>
+                <img src="https://drive.google.com/thumbnail?id=10009pijnf_G2eS_qS49aboQMXrVU8tKY&sz=w100" alt="Choerunnisa - Spider-Gwen">
+                <span class="cta-text">Buka Profil →</span>
               </a>
             </td>
           </tr>
         </table>
       </div>
 
-
-      <!-- Profil 3 -->
-      <div class="profile-card">
+      <!-- Profil 3: Miles Morales -->
+      <div class="profile-card miles-morales">
         <table class="profile-table">
           <tr>
             <td>
-             <a href="alvanny.html">
-               <h3>3. alvanny</h3>
-              <img src="https://drive.google.com/thumbnail?id=1YEEmiKtzMapYV-eDP81E6N0Dq1xq-H_A&sz=w100" alt="Gambar dari Google Drive" style="max-width: 100%; height: auto;">
-             </a>
+              <a href="alvanny.html">
+                <span class="spider-role">⚡ Miles Morales</span>
+                <h3>3. Alvanny</h3>
+                <img src="https://drive.google.com/thumbnail?id=1YEEmiKtzMapYV-eDP81E6N0Dq1xq-H_A&sz=w100" alt="Alvanny - Miles Morales">
+                <span class="cta-text">Buka Profil →</span>
+              </a>
             </td>
           </tr>
         </table>
       </div>
 
-
-      <!-- Profil 4 -->
-      <div class="profile-card">
+      <!-- Profil 4: Spider-Man 2099 -->
+      <div class="profile-card spider-2099">
         <table class="profile-table">
           <tr>
             <td>
               <a href="shopiani.html">
-              <h3>4. shopiani</h3>
-              <img src="https://drive.google.com/thumbnail?id=1rWNpux62-wSZp-cK7Jhy5RN_Ckv1o6Vx&sz=w100" alt="Gambar dari Google Drive" style="max-width: 100%; height: auto;">
+                <span class="spider-role">🌐 Spider-Man 2099</span>
+                <h3>4. Shopiani</h3>
+                <img src="https://drive.google.com/thumbnail?id=1rWNpux62-wSZp-cK7Jhy5RN_Ckv1o6Vx&sz=w100" alt="Shopiani - Spider-Man 2099">
+                <span class="cta-text">Buka Profil →</span>
               </a>
             </td>
           </tr>
         </table>
       </div>
 
-
-      <!-- Profil 5 -->
-      <div class="profile-card">
+      <!-- Profil 5: Iron Spider -->
+      <div class="profile-card iron-spider">
         <table class="profile-table">
           <tr>
-          <td>
-            <a href="suryani.html">
-              <h3>5. suryani</h3>
-              <img src="https://drive.google.com/thumbnail?id=1BzM1XzPIZd3O9XvyJEnG4IIIQGkDXg9g&sz=w100" alt="Gambar dari Google Drive" style="max-width: 100%; height: auto;">
-            </td>
-          </tr>
-        </table>
-      </div>
-
-
-      <!-- Profil 6 -->
-      <div class="profile-card">
-        <table class="profile-table">
-          <tr>
-          <td>
-             <a href="widhya.html">
-              <h3>6. widhya</h3>
-              <img src="https://drive.google.com/thumbnail?id=1H4v5QzT2ajJ5b7G8nA8KbtHxB0GBPyBt&sz=w100" alt="Gambar dari Google Drive" style="max-width: 100%; height: auto;">
+            <td>
+              <a href="suryani.html">
+                <span class="spider-role">🦾 Iron Spider</span>
+                <h3>5. Suryani</h3>
+                <img src="https://drive.google.com/thumbnail?id=1BzM1XzPIZd3O9XvyJEnG4IIIQGkDXg9g&sz=w100" alt="Suryani - Iron Spider">
+                <span class="cta-text">Buka Profil →</span>
               </a>
             </td>
           </tr>
         </table>
       </div>
 
+      <!-- Profil 6: Spider-Punk -->
+      <div class="profile-card spider-punk">
+        <table class="profile-table">
+          <tr>
+            <td>
+              <a href="widhya.html">
+                <span class="spider-role">🎸 Spider-Punk</span>
+                <h3>6. Widhya</h3>
+                <img src="https://drive.google.com/thumbnail?id=1H4v5QzT2ajJ5b7G8nA8KbtHxB0GBPyBt&sz=w100" alt="Widhya - Spider-Punk">
+                <span class="cta-text">Buka Profil →</span>
+              </a>
+            </td>
+          </tr>
+        </table>
+      </div>
 
     </div>
   </div>
 
-
 </body>
 </html>
-
