@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>UJIAN PRAKTIK INFORMATIKA - SPIDER-VERSE KEJAR 4</title>
-  <link rel="stylesheet" href="styles.css" />
   <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 
   <style>
@@ -16,7 +15,6 @@
 
     body {
       font-family: 'Poppins', sans-serif;
-      /* Latar belakang Spider-Verse gelap dengan aksen merah-biru & pola jaring halus */
       background-color: #090d16;
       background-image:
         radial-gradient(circle at 15% 20%, rgba(239, 68, 68, 0.28), transparent 40%),
@@ -26,19 +24,46 @@
       color: #ffffff;
       min-height: 100vh;
       padding: 40px 20px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Canvas Jaring Laba-laba Interaktif di Latar Belakang */
+    #spider-web-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
     }
 
     .page-wrapper {
       max-width: 1120px;
       margin: 0 auto;
       text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Animasi Masuk Header */
+    @keyframes fadeDownIn {
+      from {
+        opacity: 0;
+        transform: translateY(-24px) scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
     }
 
     /* Badge & Judul Ala Komik Spider-Verse */
     .spider-badge {
       display: inline-block;
       background: linear-gradient(90deg, #ef4444, #ec4899, #3b82f6);
-      padding: 6px 20px;
+      background-size: 200% 200%;
+      padding: 7px 22px;
       border-radius: 999px;
       font-size: 0.85rem;
       font-weight: 700;
@@ -46,16 +71,54 @@
       text-transform: uppercase;
       margin-bottom: 12px;
       box-shadow: -3px 3px 0px #22d3ee, 3px -3px 0px #f43f5e;
+      cursor: pointer;
+      user-select: none;
+      animation: fadeDownIn 0.6s ease-out both, gradientShift 4s ease infinite;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
+    .spider-badge:hover {
+      transform: scale(1.06) rotate(-1deg);
+      box-shadow: -5px 5px 0px #22d3ee, 5px -5px 0px #f43f5e, 0 0 20px rgba(236, 72, 153, 0.6);
+    }
+
+    .spider-badge:active {
+      transform: scale(0.96);
+    }
+
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    /* Efek Glitch Spider-Verse pada Judul */
     .title {
       font-family: 'Bangers', cursive;
       font-size: 4.5rem;
       letter-spacing: 6px;
       color: #ffffff;
-      /* Efek glitch 3D Spider-Verse (Merah & Biru Cyan) */
       text-shadow: -4px 3px 0px #ef4444, 4px -3px 0px #06b6d4, 0 8px 25px rgba(0, 0, 0, 0.7);
       margin-bottom: 6px;
+      animation: fadeDownIn 0.7s ease-out 0.1s both, spiderGlitch 4.5s infinite;
+    }
+
+    @keyframes spiderGlitch {
+      0%, 88%, 100% {
+        transform: translate(0);
+        text-shadow: -4px 3px 0px #ef4444, 4px -3px 0px #06b6d4, 0 8px 25px rgba(0, 0, 0, 0.7);
+      }
+      90% {
+        transform: translate(-3px, 1px) skewX(-3deg);
+        text-shadow: -7px 2px 0px #ef4444, 7px -2px 0px #22d3ee;
+      }
+      92% {
+        transform: translate(3px, -1px) skewX(3deg);
+        text-shadow: 5px -3px 0px #ec4899, -5px 3px 0px #3b82f6;
+      }
+      94% {
+        transform: translate(-2px, 0);
+        text-shadow: -4px 3px 0px #ef4444, 4px -3px 0px #06b6d4;
+      }
     }
 
     .subtitle {
@@ -64,26 +127,110 @@
       color: #e2e8f0;
       letter-spacing: 4px;
       text-transform: uppercase;
-      margin-bottom: 42px;
+      margin-bottom: 10px;
+      animation: fadeDownIn 0.8s ease-out 0.2s both;
+    }
+
+    .hint-text {
+      font-size: 0.82rem;
+      color: #94a3b8;
+      margin-bottom: 36px;
+      letter-spacing: 0.5px;
+      animation: fadeDownIn 0.9s ease-out 0.3s both;
+    }
+
+    /* Efek Glitch Layar Penuh saat Badge Diklik */
+    body.dimension-glitch .page-wrapper {
+      animation: portalShake 0.45s cubic-bezier(.36,.07,.19,.97) both;
+      filter: hue-rotate(45deg) contrast(1.15);
+    }
+
+    @keyframes portalShake {
+      0%, 100% { transform: translate(0, 0) skew(0deg); }
+      20% { transform: translate(-6px, 3px) skew(-2deg); }
+      40% { transform: translate(6px, -3px) skew(2deg); }
+      60% { transform: translate(-4px, -2px) skew(-1deg); }
+      80% { transform: translate(4px, 2px) skew(1deg); }
     }
 
     /* Kontainer Grid */
     .grid-container {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 30px;
+      gap: 32px;
+      perspective: 1200px;
     }
 
-    /* Gaya Dasar Kartu Profil */
+    /* Animasi Muncul Bertahap untuk Kartu */
+    @keyframes cardPopIn {
+      0% {
+        opacity: 0;
+        transform: translateY(35px) scale(0.9);
+      }
+      70% {
+        opacity: 1;
+        transform: translateY(-4px) scale(1.02);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Gaya Dasar Kartu Profil + Dukungan 3D Tilt via CSS Variable */
     .profile-card {
+      --rx: 0deg;
+      --ry: 0deg;
+      --ty: 0px;
+      --scale: 1;
       border-radius: 22px;
       padding: 4px;
-      transition: transform 0.35s ease, box-shadow 0.35s ease;
       position: relative;
+      transform-style: preserve-3d;
+      transform: rotateX(var(--rx)) rotateY(var(--ry)) translateY(var(--ty)) scale(var(--scale));
+      transition: transform 0.25s ease-out, box-shadow 0.35s ease;
+      opacity: 0;
+      animation: cardPopIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
+    /* Delay Bertahap Tiap Kartu */
+    .profile-card:nth-child(1) { animation-delay: 0.15s; }
+    .profile-card:nth-child(2) { animation-delay: 0.25s; }
+    .profile-card:nth-child(3) { animation-delay: 0.35s; }
+    .profile-card:nth-child(4) { animation-delay: 0.45s; }
+    .profile-card:nth-child(5) { animation-delay: 0.55s; }
+    .profile-card:nth-child(6) { animation-delay: 0.65s; }
+
     .profile-card:hover {
-      transform: translateY(-10px) scale(1.03) rotate(-0.5deg);
+      --ty: -10px;
+      --scale: 1.03;
+      z-index: 5;
+    }
+
+    /* Balon Kata Aksi Ala Komik (THWIP!, ZAP!, dll.) */
+    .comic-sfx {
+      position: absolute;
+      top: -14px;
+      right: -10px;
+      z-index: 10;
+      font-family: 'Bangers', cursive;
+      font-size: 1.25rem;
+      letter-spacing: 2px;
+      padding: 4px 12px;
+      background: #facc15;
+      color: #090d16;
+      border: 3px solid #090d16;
+      border-radius: 10px;
+      box-shadow: 3px 3px 0px #ef4444;
+      transform: scale(0) rotate(-18deg);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+    }
+
+    .profile-card:hover .comic-sfx {
+      transform: scale(1) rotate(8deg);
+      opacity: 1;
     }
 
     .profile-table {
@@ -93,14 +240,30 @@
       border-radius: 18px;
       overflow: hidden;
       background-color: #0f172a;
-      /* Pola titik komik halus di dalam kartu */
-      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-      background-size: 14px 14px;
+      background-size: 14px 14px, 100% 100%;
+      position: relative;
+    }
+
+    /* Efek Kilau Holografik saat Kartu Di-hover */
+    .profile-table::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 25%, rgba(255, 255, 255, 0.16) 45%, transparent 65%);
+      transform: translateX(-120%);
+      transition: transform 0.65s ease;
+      pointer-events: none;
+    }
+
+    .profile-card:hover .profile-table::after {
+      transform: translateX(120%);
     }
 
     .profile-table td {
       padding: 26px 20px;
       text-align: center;
+      position: relative;
+      z-index: 1;
     }
 
     .profile-table a {
@@ -121,6 +284,11 @@
       border-radius: 999px;
       color: #ffffff;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      transition: transform 0.3s ease;
+    }
+
+    .profile-card:hover .spider-role {
+      transform: scale(1.06);
     }
 
     .profile-table h3 {
@@ -129,6 +297,17 @@
       letter-spacing: 2.5px;
       text-transform: capitalize;
       margin: 0;
+      transition: text-shadow 0.3s ease;
+    }
+
+    .profile-card:hover h3 {
+      text-shadow: -2px 2px 0px rgba(239, 68, 68, 0.8), 2px -2px 0px rgba(34, 211, 238, 0.8);
+    }
+
+    /* Animasi Foto Mengambang Halus */
+    @keyframes avatarFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
     }
 
     .profile-table img {
@@ -137,12 +316,14 @@
       object-fit: cover;
       border-radius: 50%;
       border: 4px solid #ffffff;
-      transition: transform 0.35s ease;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
       background-color: #1e293b;
+      animation: avatarFloat 4s ease-in-out infinite;
     }
 
     .profile-card:hover img {
-      transform: scale(1.08) rotate(3deg);
+      animation: none;
+      transform: scale(1.1) rotate(4deg);
     }
 
     .cta-text {
@@ -150,13 +331,48 @@
       font-weight: 600;
       color: #cbd5e1;
       margin-top: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.25s ease, transform 0.25s ease;
+    }
+
+    .profile-card:hover .cta-text {
+      color: #ffffff;
+      transform: translateX(4px);
+    }
+
+    /* Efek Partikel Letupan Jaring saat Klik */
+    .web-burst {
+      position: fixed;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid #22d3ee;
+      box-shadow: 0 0 12px #ef4444;
+      pointer-events: none;
+      z-index: 999;
+      transform: translate(-50%, -50%) scale(0.2);
+      animation: burstOut 0.55s ease-out forwards;
+    }
+
+    @keyframes burstOut {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.2);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(5.5);
+      }
     }
 
     /* ===============================================
        WARNA KHUSUS MASING-MASING KARAKTER SPIDER-VERSE
+       (Pola titik halftone digabung dengan gradasi)
        =============================================== */
 
-    /* 1. Bellinda - Classic Spider-Man (Merah & Biru Klasik) */
+    /* 1. Bellinda - Classic Spider-Man */
     .peter-parker {
       background: linear-gradient(135deg, #ef4444, #2563eb, #dc2626);
       box-shadow: 0 10px 28px rgba(239, 68, 68, 0.35);
@@ -166,7 +382,9 @@
     }
     .peter-parker .profile-table {
       background-color: #1e1b4b;
-      background-image: linear-gradient(180deg, rgba(185, 28, 28, 0.55), rgba(30, 58, 138, 0.85));
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(185, 28, 28, 0.55), rgba(30, 58, 138, 0.85));
     }
     .peter-parker .spider-role {
       background: linear-gradient(90deg, #ef4444, #2563eb);
@@ -176,7 +394,7 @@
       box-shadow: 0 0 20px rgba(59, 130, 246, 0.75);
     }
 
-    /* 2. Choerunnisa - Spider-Gwen / Ghost-Spider (Pink Magenta, Putih & Cyan) */
+    /* 2. Choerunnisa - Spider-Gwen */
     .spider-gwen {
       background: linear-gradient(135deg, #ec4899, #22d3ee, #f8fafc);
       box-shadow: 0 10px 28px rgba(236, 72, 153, 0.35);
@@ -185,7 +403,9 @@
       box-shadow: -5px 5px 0px #22d3ee, 5px -5px 0px #ec4899, 0 18px 35px rgba(236, 72, 153, 0.6);
     }
     .spider-gwen .profile-table {
-      background-image: linear-gradient(180deg, rgba(157, 23, 77, 0.65), rgba(15, 23, 42, 0.92));
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(157, 23, 77, 0.65), rgba(15, 23, 42, 0.92));
     }
     .spider-gwen .spider-role {
       background: linear-gradient(90deg, #ec4899, #06b6d4);
@@ -195,7 +415,7 @@
       box-shadow: 0 0 20px rgba(34, 211, 238, 0.75);
     }
 
-    /* 3. Alvanny - Miles Morales (Hitam, Merah Neon & Oranye Grafiti) */
+    /* 3. Alvanny - Miles Morales */
     .miles-morales {
       background: linear-gradient(135deg, #f43f5e, #111827, #fb923c);
       box-shadow: 0 10px 28px rgba(244, 63, 94, 0.35);
@@ -204,7 +424,9 @@
       box-shadow: -5px 5px 0px #fb923c, 5px -5px 0px #f43f5e, 0 18px 35px rgba(244, 63, 94, 0.65);
     }
     .miles-morales .profile-table {
-      background-image: linear-gradient(180deg, rgba(24, 24, 27, 0.92), rgba(136, 19, 55, 0.75));
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(24, 24, 27, 0.92), rgba(136, 19, 55, 0.75));
     }
     .miles-morales .spider-role {
       background: linear-gradient(90deg, #e11d48, #f97316);
@@ -214,7 +436,7 @@
       box-shadow: 0 0 20px rgba(249, 115, 22, 0.7);
     }
 
-    /* 4. Shopiani - Spider-Man 2099 (Biru Cyber, Ungu & Merah Laser) */
+    /* 4. Shopiani - Spider-Man 2099 */
     .spider-2099 {
       background: linear-gradient(135deg, #3b82f6, #ef4444, #6366f1);
       box-shadow: 0 10px 28px rgba(59, 130, 246, 0.4);
@@ -223,7 +445,9 @@
       box-shadow: -5px 5px 0px #ef4444, 5px -5px 0px #38bdf8, 0 18px 35px rgba(59, 130, 246, 0.65);
     }
     .spider-2099 .profile-table {
-      background-image: linear-gradient(180deg, rgba(29, 78, 216, 0.65), rgba(15, 23, 42, 0.94));
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(29, 78, 216, 0.65), rgba(15, 23, 42, 0.94));
     }
     .spider-2099 .spider-role {
       background: linear-gradient(90deg, #2563eb, #dc2626);
@@ -233,7 +457,7 @@
       box-shadow: 0 0 20px rgba(239, 68, 68, 0.75);
     }
 
-    /* 5. Suryani - Iron Spider (Merah Metalik & Emas) */
+    /* 5. Suryani - Iron Spider */
     .iron-spider {
       background: linear-gradient(135deg, #f59e0b, #dc2626, #fbbf24);
       box-shadow: 0 10px 28px rgba(245, 158, 11, 0.35);
@@ -242,7 +466,9 @@
       box-shadow: -5px 5px 0px #fbbf24, 5px -5px 0px #dc2626, 0 18px 35px rgba(245, 158, 11, 0.65);
     }
     .iron-spider .profile-table {
-      background-image: linear-gradient(180deg, rgba(153, 27, 27, 0.78), rgba(69, 26, 3, 0.92));
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(153, 27, 27, 0.78), rgba(69, 26, 3, 0.92));
     }
     .iron-spider .spider-role {
       background: linear-gradient(90deg, #dc2626, #f59e0b);
@@ -252,7 +478,7 @@
       box-shadow: 0 0 20px rgba(251, 191, 36, 0.8);
     }
 
-    /* 6. Widhya - Spider-Punk / Hobie Brown (Ungu Neon, Kuning & Magenta) */
+    /* 6. Widhya - Spider-Punk */
     .spider-punk {
       background: linear-gradient(135deg, #a855f7, #facc15, #ec4899);
       box-shadow: 0 10px 28px rgba(168, 85, 247, 0.35);
@@ -261,7 +487,9 @@
       box-shadow: -5px 5px 0px #facc15, 5px -5px 0px #a855f7, 0 18px 35px rgba(168, 85, 247, 0.65);
     }
     .spider-punk .profile-table {
-      background-image: linear-gradient(180deg, rgba(88, 28, 135, 0.82), rgba(15, 23, 42, 0.94));
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(88, 28, 135, 0.82), rgba(15, 23, 42, 0.94));
     }
     .spider-punk .spider-role {
       background: linear-gradient(90deg, #9333ea, #eab308);
@@ -270,27 +498,49 @@
       border-color: #facc15;
       box-shadow: 0 0 20px rgba(217, 70, 239, 0.8);
     }
+
+    /* Responsif Layar HP */
+    @media (max-width: 600px) {
+      body {
+        padding: 28px 16px;
+      }
+      .title {
+        font-size: 3.2rem;
+        letter-spacing: 4px;
+      }
+      .subtitle {
+        font-size: 1rem;
+        letter-spacing: 2px;
+      }
+    }
   </style>
 </head>
 <body>
 
+  <!-- Canvas Latar Belakang Jaring Laba-laba Interaktif -->
+  <canvas id="spider-web-canvas"></canvas>
+
   <div class="page-wrapper">
-    <div class="spider-badge">🕸️ Welcome to the Spider-Verse 🕸️</div>
+    <div class="spider-badge" id="glitch-trigger" title="Klik untuk efek Portal Glitch!">
+      🕸️ Welcome to the Spider-Verse 🕸️
+    </div>
     <h1 class="title">KEJAR 4</h1>
     <h2 class="subtitle">Spider-Squad Anggota</h2>
+    <p class="hint-text">Gerakkan kursor, klik layar untuk menembakkan jaring, atau klik badge di atas!</p>
 
     <!-- Kontainer utama untuk mengatur tata letak grid -->
     <div class="grid-container">
 
       <!-- Profil 1: Peter Parker -->
       <div class="profile-card peter-parker">
+        <span class="comic-sfx">THWIP!</span>
         <table class="profile-table">
           <tr>
             <td>
               <a href="bellinda.html">
                 <span class="spider-role">🕷️ Spider-Man</span>
                 <h3>1. Bellinda</h3>
-                <img src="https://drive.google.com/thumbnail?id=1IXKEZpSS94N1WEubPzxSs1ZrFM20Vjuu&sz=w100" alt="Bellinda - Spider-Man">
+                <img src="https://drive.google.com/thumbnail?id=1IXKEZpSS94N1WEubPzxSs1ZrFM20Vjuu&sz=w400" alt="Bellinda - Spider-Man">
                 <span class="cta-text">Buka Profil →</span>
               </a>
             </td>
@@ -300,13 +550,14 @@
 
       <!-- Profil 2: Spider-Gwen -->
       <div class="profile-card spider-gwen">
+        <span class="comic-sfx">SWING!</span>
         <table class="profile-table">
           <tr>
             <td>
               <a href="choerunnisa.html">
                 <span class="spider-role">🕸️ Spider-Gwen</span>
                 <h3>2. Choerunnisa</h3>
-                <img src="https://drive.google.com/thumbnail?id=10009pijnf_G2eS_qS49aboQMXrVU8tKY&sz=w100" alt="Choerunnisa - Spider-Gwen">
+                <img src="https://drive.google.com/thumbnail?id=10009pijnf_G2eS_qS49aboQMXrVU8tKY&sz=w400" alt="Choerunnisa - Spider-Gwen">
                 <span class="cta-text">Buka Profil →</span>
               </a>
             </td>
@@ -316,13 +567,14 @@
 
       <!-- Profil 3: Miles Morales -->
       <div class="profile-card miles-morales">
+        <span class="comic-sfx">ZAP!</span>
         <table class="profile-table">
           <tr>
             <td>
               <a href="alvanny.html">
                 <span class="spider-role">⚡ Miles Morales</span>
                 <h3>3. Alvanny</h3>
-                <img src="https://drive.google.com/thumbnail?id=1YEEmiKtzMapYV-eDP81E6N0Dq1xq-H_A&sz=w100" alt="Alvanny - Miles Morales">
+                <img src="https://drive.google.com/thumbnail?id=1YEEmiKtzMapYV-eDP81E6N0Dq1xq-H_A&sz=w400" alt="Alvanny - Miles Morales">
                 <span class="cta-text">Buka Profil →</span>
               </a>
             </td>
@@ -332,13 +584,14 @@
 
       <!-- Profil 4: Spider-Man 2099 -->
       <div class="profile-card spider-2099">
+        <span class="comic-sfx">WARP!</span>
         <table class="profile-table">
           <tr>
             <td>
               <a href="shopiani.html">
                 <span class="spider-role">🌐 Spider-Man 2099</span>
                 <h3>4. Shopiani</h3>
-                <img src="https://drive.google.com/thumbnail?id=1rWNpux62-wSZp-cK7Jhy5RN_Ckv1o6Vx&sz=w100" alt="Shopiani - Spider-Man 2099">
+                <img src="https://drive.google.com/thumbnail?id=1rWNpux62-wSZp-cK7Jhy5RN_Ckv1o6Vx&sz=w400" alt="Shopiani - Spider-Man 2099">
                 <span class="cta-text">Buka Profil →</span>
               </a>
             </td>
@@ -348,13 +601,14 @@
 
       <!-- Profil 5: Iron Spider -->
       <div class="profile-card iron-spider">
+        <span class="comic-sfx">CLANG!</span>
         <table class="profile-table">
           <tr>
             <td>
               <a href="suryani.html">
                 <span class="spider-role">🦾 Iron Spider</span>
                 <h3>5. Suryani</h3>
-                <img src="https://drive.google.com/thumbnail?id=1BzM1XzPIZd3O9XvyJEnG4IIIQGkDXg9g&sz=w100" alt="Suryani - Iron Spider">
+                <img src="https://drive.google.com/thumbnail?id=1BzM1XzPIZd3O9XvyJEnG4IIIQGkDXg9g&sz=w400" alt="Suryani - Iron Spider">
                 <span class="cta-text">Buka Profil →</span>
               </a>
             </td>
@@ -364,13 +618,14 @@
 
       <!-- Profil 6: Spider-Punk -->
       <div class="profile-card spider-punk">
+        <span class="comic-sfx">ROCK!</span>
         <table class="profile-table">
           <tr>
             <td>
               <a href="widhya.html">
                 <span class="spider-role">🎸 Spider-Punk</span>
                 <h3>6. Widhya</h3>
-                <img src="https://drive.google.com/thumbnail?id=1H4v5QzT2ajJ5b7G8nA8KbtHxB0GBPyBt&sz=w100" alt="Widhya - Spider-Punk">
+                <img src="https://drive.google.com/thumbnail?id=1H4v5QzT2ajJ5b7G8nA8KbtHxB0GBPyBt&sz=w400" alt="Widhya - Spider-Punk">
                 <span class="cta-text">Buka Profil →</span>
               </a>
             </td>
@@ -381,6 +636,146 @@
     </div>
   </div>
 
+  <script>
+    // 1. EFEK 3D TILT INTERAKTIF PADA KARTU PROFIL
+    const cards = document.querySelectorAll('.profile-card');
+    cards.forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+
+        const rotateX = ((y - centerY) / centerY) * -9;
+        const rotateY = ((x - centerX) / centerX) * 9;
+
+        card.style.setProperty('--rx', `${rotateX.toFixed(2)}deg`);
+        card.style.setProperty('--ry', `${rotateY.toFixed(2)}deg`);
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.setProperty('--rx', '0deg');
+        card.style.setProperty('--ry', '0deg');
+      });
+    });
+
+    // 2. EFEK PORTAL GLITCH SAAT BADGE SPIDER-VERSE DIKLIK
+    const glitchTrigger = document.getElementById('glitch-trigger');
+    glitchTrigger.addEventListener('click', () => {
+      document.body.classList.remove('dimension-glitch');
+      void document.body.offsetWidth; // reset animasi
+      document.body.classList.add('dimension-glitch');
+      setTimeout(() => {
+        document.body.classList.remove('dimension-glitch');
+      }, 500);
+    });
+
+    // 3. EFEK RIPLES / TEMBAKAN JARING SAAT KLIK DI MANA SAJA
+    window.addEventListener('click', (e) => {
+      const burst = document.createElement('span');
+      burst.className = 'web-burst';
+      burst.style.left = `${e.clientX}px`;
+      burst.style.top = `${e.clientY}px`;
+      document.body.appendChild(burst);
+      setTimeout(() => burst.remove(), 550);
+    });
+
+    // 4. LATAR BELAKANG JARING LABA-LABA INTERAKTIF (CANVAS)
+    const canvas = document.getElementById('spider-web-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    const mouse = { x: null, y: null, radius: 150 };
+    const colors = ['#ef4444', '#22d3ee', '#ec4899', '#facc15'];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      initParticles();
+    }
+
+    function initParticles() {
+      particles = [];
+      const count = Math.min(60, Math.floor((canvas.width * canvas.height) / 18000));
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          vx: (Math.random() - 0.5) * 0.7,
+          vy: (Math.random() - 0.5) * 0.7,
+          size: Math.random() * 2 + 1.2,
+          color: colors[i % colors.length]
+        });
+      }
+    }
+
+    window.addEventListener('mousemove', (e) => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+    });
+
+    window.addEventListener('mouseout', () => {
+      mouse.x = null;
+      mouse.y = null;
+    });
+
+    window.addEventListener('resize', resizeCanvas);
+
+    function animateWeb() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+
+        // Garis jaring antar titik terdekat
+        for (let j = i + 1; j < particles.length; j++) {
+          const p2 = particles[j];
+          const dx = p.x - p2.x;
+          const dy = p.y - p2.y;
+          const dist = Math.hypot(dx, dy);
+
+          if (dist < 120) {
+            ctx.beginPath();
+            ctx.strokeStyle = `rgba(255, 255, 255, ${(1 - dist / 120) * 0.14})`;
+            ctx.lineWidth = 0.8;
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.stroke();
+          }
+        }
+
+        // Garis jaring tertarik ke arah kursor mouse
+        if (mouse.x !== null && mouse.y !== null) {
+          const dx = p.x - mouse.x;
+          const dy = p.y - mouse.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < mouse.radius) {
+            ctx.beginPath();
+            ctx.strokeStyle = `rgba(34, 211, 238, ${(1 - dist / mouse.radius) * 0.45})`;
+            ctx.lineWidth = 1.2;
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(mouse.x, mouse.y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      requestAnimationFrame(animateWeb);
+    }
+
+    resizeCanvas();
+    animateWeb();
+  </script>
+
 </body>
 </html>
-
