@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gerbang Neverland - Peter Pan</title>
+  <title>Peter Pan - Portal Neverland</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Quicksand:wght@400;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Quicksand:wght@500;600;700&display=swap');
 
     * {
       box-sizing: border-box;
@@ -13,35 +13,33 @@
     }
 
     body {
-      /* Langit malam menuju Neverland */
-      background: radial-gradient(circle at top right, #1d3557 0%, #0b132b 60%, #060914 100%);
+      /* Langit malam berbintang menuju Neverland */
+      background: linear-gradient(135deg, #0b132b 0%, #1b4332 52%, #1d3557 100%);
       margin: 0;
       min-height: 100vh;
       display: flex;
       justify-content: center;
       align-items: center;
-      color: #2b2d42;
+      color: #1b4332;
       position: relative;
       overflow-x: hidden;
     }
 
-    /* Efek bintang & debu peri di latar belakang */
+    /* Dekorasi bintang & debu peri Tinker Bell di latar belakang */
     body::before {
       content: "";
       position: fixed;
       inset: 0;
       pointer-events: none;
       background-image:
-        radial-gradient(2px 2px at 15% 20%, #ffd166, transparent),
-        radial-gradient(1.5px 1.5px at 35% 75%, #ffffff, transparent),
-        radial-gradient(2.5px 2.5px at 78% 15%, #ffd166, transparent),
-        radial-gradient(1.5px 1.5px at 85% 65%, #ffffff, transparent),
-        radial-gradient(2px 2px at 55% 40%, #ffe699, transparent),
-        radial-gradient(1px 1px at 25% 50%, #ffffff, transparent),
-        radial-gradient(2px 2px at 90% 88%, #ffd166, transparent),
-        radial-gradient(1.5px 1.5px at 10% 85%, #ffffff, transparent);
-      opacity: 0.85;
-      animation: twinkle 4s infinite alternate ease-in-out;
+        radial-gradient(2.5px 2.5px at 14% 20%, #ffd166, transparent),
+        radial-gradient(1.5px 1.5px at 34% 75%, #ffffff, transparent),
+        radial-gradient(2.5px 2.5px at 78% 16%, #ffd166, transparent),
+        radial-gradient(2px 2px at 88% 60%, #95d5b2, transparent),
+        radial-gradient(2px 2px at 54% 38%, #ffffff, transparent),
+        radial-gradient(2.5px 2.5px at 24% 52%, #ffd166, transparent),
+        radial-gradient(2px 2px at 86% 86%, #ffffff, transparent);
+      animation: twinkle 3.8s infinite alternate ease-in-out;
     }
 
     @keyframes twinkle {
@@ -49,27 +47,39 @@
       100% { opacity: 1; }
     }
 
-    h1, h2, h3, .font-story {
+    h1, h2, h3, .btn-login {
       font-family: 'Cinzel', Georgia, serif;
     }
 
-    /* --- STYLE LOGIN (PARCHMENT / PERKAMEN AJAIB) --- */
+    /* --- STYLE LOGIN --- */
     .login-box {
       position: relative;
       z-index: 1;
-      background: #fdf8ec;
-      padding: 32px 28px;
-      border-radius: 14px;
-      border: 2px solid #d4a373;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 25px rgba(255, 209, 102, 0.2);
+      background: #fdfbf4;
+      padding: 36px 28px 28px;
+      border-radius: 22px;
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45), 0 0 24px rgba(255, 209, 102, 0.18);
       width: 92%;
-      max-width: 370px;
+      max-width: 375px;
+      overflow: hidden;
+      border: 2px solid #d4a373;
+    }
+
+    /* Garis ajaib Neverland di bagian atas kotak login */
+    .login-box::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 8px;
+      background: linear-gradient(90deg, #1b4332, #40916c, #ffd166, #4cc9f0, #d62828);
     }
 
     .peter-badge {
       display: flex;
       justify-content: center;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .login-box h2 {
@@ -83,7 +93,7 @@
     .subtitle {
       text-align: center;
       font-size: 13px;
-      color: #6c584c;
+      color: #5c5346;
       font-style: italic;
       margin-top: 0;
       margin-bottom: 22px;
@@ -103,19 +113,19 @@
 
     .form-group input {
       width: 100%;
-      padding: 10px 12px;
-      border: 1.5px solid #cbb392;
-      border-radius: 6px;
+      padding: 11px 14px;
+      border: 2px solid #d8c3a5;
+      border-radius: 12px;
       font-size: 14px;
-      background-color: #fffdf7;
-      color: #2b2d42;
+      background-color: #ffffff;
+      color: #1b4332;
       outline: none;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
 
     .form-group input:focus {
       border-color: #2d6a4f;
-      box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.15);
+      box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.16);
     }
 
     .show-pass {
@@ -124,7 +134,7 @@
       gap: 6px;
       margin-top: 8px;
       font-size: 13px;
-      color: #5c4d42;
+      color: #5c5346;
       cursor: pointer;
     }
 
@@ -139,18 +149,19 @@
       padding: 12px;
       background: linear-gradient(135deg, #2d6a4f, #1b4332);
       color: #ffd166;
-      border: 1px solid #ffd166;
-      border-radius: 8px;
+      border: 1.5px solid #ffd166;
+      border-radius: 14px;
       font-size: 15px;
       font-weight: 700;
+      letter-spacing: 0.4px;
       cursor: pointer;
+      box-shadow: 0 5px 15px rgba(27, 67, 50, 0.3);
       transition: transform 0.15s, box-shadow 0.2s;
-      letter-spacing: 0.5px;
     }
 
     .btn-login:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 4px 15px rgba(255, 209, 102, 0.35);
+      transform: translateY(-2px);
+      box-shadow: 0 7px 20px rgba(255, 209, 102, 0.32);
     }
 
     #pesan {
@@ -160,7 +171,7 @@
       font-weight: 700;
     }
 
-    /* --- STYLE DASBOR NEVERLAND --- */
+    /* --- STYLE DASBOR PETER PAN --- */
     .dashboard-container {
       position: relative;
       z-index: 1;
@@ -171,14 +182,25 @@
     }
 
     .navbar {
-      background: rgba(15, 41, 30, 0.92);
-      border-bottom: 2px solid #d4a373;
-      color: #fdf8ec;
+      background: linear-gradient(90deg, #081c15, #1b4332);
+      color: #ffd166;
       padding: 16px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      backdrop-filter: blur(6px);
+      position: relative;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Garis debu peri di bawah navbar */
+    .navbar::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #40916c, #ffd166, #4cc9f0, #d62828);
     }
 
     .navbar-brand {
@@ -189,73 +211,99 @@
 
     .navbar h3 {
       margin: 0;
-      font-size: 19px;
-      color: #ffd166;
-      letter-spacing: 0.5px;
+      font-size: 20px;
+      letter-spacing: 0.4px;
     }
 
     .btn-logout {
-      background-color: #9b2226;
-      color: #fdf8ec;
-      border: 1px solid #e9c46a;
+      background-color: #ffd166;
+      color: #1b4332;
+      border: none;
       padding: 8px 16px;
-      border-radius: 6px;
+      border-radius: 20px;
       cursor: pointer;
       font-size: 13px;
       font-weight: 700;
-      transition: background-color 0.2s;
+      transition: transform 0.15s, background-color 0.2s;
     }
 
     .btn-logout:hover {
-      background-color: #ae2012;
+      background-color: #ffe08a;
+      transform: scale(1.04);
     }
 
     .dashboard-content {
       padding: 28px 24px;
-      max-width: 920px;
+      max-width: 940px;
       width: 100%;
       margin: 0 auto;
     }
 
     .welcome-card {
-      background: #fdf8ec;
-      border: 2px solid #d4a373;
+      background: rgba(253, 251, 244, 0.96);
       padding: 24px;
-      border-radius: 12px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      border-radius: 20px;
+      border: 2px solid #d4a373;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
       margin-bottom: 24px;
-      position: relative;
     }
 
     .welcome-card h2 {
       margin: 0 0 8px 0;
       color: #1b4332;
+      font-size: 24px;
     }
 
     .welcome-card p {
       margin: 0;
-      color: #5c4d42;
+      color: #5c5346;
       font-size: 15px;
+      line-height: 1.5;
     }
 
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
       gap: 18px;
     }
 
     .stat-card {
-      background: #fdf8ec;
-      border: 2px solid #d4a373;
-      padding: 20px;
-      border-radius: 12px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+      position: relative;
+      background: rgba(253, 251, 244, 0.96);
+      padding: 24px 20px 20px;
+      border-radius: 18px;
+      border: 1.5px solid #d8c3a5;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       transition: transform 0.2s, box-shadow 0.2s;
     }
 
     .stat-card:hover {
       transform: translateY(-4px);
-      box-shadow: 0 10px 24px rgba(255, 209, 102, 0.25);
+      box-shadow: 0 10px 26px rgba(255, 209, 102, 0.25);
+    }
+
+    /* Aksen warna berbeda di bagian atas tiap kartu */
+    .stat-card:nth-child(1)::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 6px;
+      background: linear-gradient(90deg, #2d6a4f, #ffd166);
+    }
+    .stat-card:nth-child(2)::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 6px;
+      background: linear-gradient(90deg, #1d3557, #4cc9f0);
+    }
+    .stat-card:nth-child(3)::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 6px;
+      background: linear-gradient(90deg, #d62828, #ffd166);
     }
 
     .stat-card h4 {
@@ -266,16 +314,38 @@
       letter-spacing: 0.6px;
     }
 
-    .stat-card p {
-      margin: 0 0 6px 0;
-      font-size: 22px;
+    .stat-value {
+      margin: 0 0 8px 0;
+      font-size: 20px;
       font-weight: 700;
       color: #1b4332;
     }
 
-    .stat-desc {
+    .doc-url {
       font-size: 13px;
       color: #6c584c;
+      word-break: break-word;
+      margin: 0 0 14px 0;
+      line-height: 1.4;
+    }
+
+    .btn-doc {
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      background: linear-gradient(135deg, #2d6a4f, #40916c);
+      color: #ffd166;
+      border: 1px solid #ffd166;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+
+    .btn-doc:hover {
+      opacity: 0.94;
+      transform: scale(1.02);
     }
   </style>
 </head>
@@ -284,31 +354,32 @@
   <!-- HALAMAN LOGIN -->
   <div class="login-box" id="loginSection">
     <div class="peter-badge">
-      <!-- Ikon Topi Peter Pan & Bintang -->
-      <svg width="56" height="56" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="32" cy="32" r="30" fill="#1b4332" stroke="#ffd166" stroke-width="2"/>
+      <!-- Ikon Topi Peter Pan & Bintang Kedua -->
+      <svg width="64" height="54" viewBox="0 0 64 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="32" cy="27" r="25" fill="#1b4332" stroke="#ffd166" stroke-width="2"/>
         <!-- Bulu merah di topi -->
-        <path d="M40 28C47 18 52 13 52 13C49 19 45 25 43 31Z" fill="#d62828"/>
+        <path d="M40 24C47 14 52 10 52 10C49 16 45 22 43 28Z" fill="#d62828"/>
         <!-- Topi Peter Pan -->
-        <path d="M14 40L32 16L48 40C40 43 24 43 14 40Z" fill="#40916c" stroke="#ffd166" stroke-width="1.5"/>
-        <path d="M12 40C24 46 40 46 50 40" stroke="#ffd166" stroke-width="2" stroke-linecap="round"/>
+        <path d="M14 36L32 13L48 36C40 39 24 39 14 36Z" fill="#40916c" stroke="#ffd166" stroke-width="1.5"/>
+        <path d="M12 36C24 42 40 42 50 36" stroke="#ffd166" stroke-width="2" stroke-linecap="round"/>
         <!-- Bintang kedua di sebelah kanan -->
-        <path d="M19 19L20.5 22.5L24 24L20.5 25.5L19 29L17.5 25.5L14 24L17.5 22.5Z" fill="#ffd166"/>
+        <path d="M19 16L20.5 19.5L24 21L20.5 22.5L19 26L17.5 22.5L14 21L17.5 19.5Z" fill="#ffd166"/>
       </svg>
     </div>
+
     <h2>Gerbang Neverland</h2>
-    <p class="subtitle">"Bintang kedua di sebelah kanan, lurus terus sampai pagi."</p>
+    <p class="subtitle">"Bintang kedua di sebelah kanan, lurus terus sampai pagi ✨"</p>
 
     <form id="loginForm">
       <div class="form-group">
-        <label for="username">Nama Petualang</label>
+        <label for="username">Nama Petualang (Username)</label>
         <input type="text" id="username" placeholder="Masukkan username..." required>
       </div>
       <div class="form-group">
         <label for="password">Mantra Sandi</label>
         <input type="password" id="password" placeholder="Masukkan kata sandi..." required>
         <label class="show-pass">
-          <input type="checkbox" id="togglePassword"> Tampilkan mantra sandi
+          <input type="checkbox" id="togglePassword"> Tampilkan kata sandi
         </label>
       </div>
       <button type="submit" class="btn-login">Terbang ke Neverland ✨</button>
@@ -320,33 +391,43 @@
   <div class="dashboard-container" id="dashboardSection">
     <nav class="navbar">
       <div class="navbar-brand">
-        <span>✨</span>
-        <h3>Peta Ajaib Neverland</h3>
+        <span>🧚</span>
+        <h3>Neverland — Dasbor Peter Pan</h3>
       </div>
-      <button class="btn-logout" id="logoutBtn">Kembali ke London</button>
+      <button class="btn-logout" id="logoutBtn">Keluar</button>
     </nav>
 
     <main class="dashboard-content">
       <div class="welcome-card">
-        <h2>Selamat datang di Neverland, <span id="userDisplay">Petualang</span>!</h2>
-        <p>Pikirkan hal-hal indah, percikkan sedikit debu peri Tinker Bell, dan bersiaplah untuk berpetualang.</p>
+        <h2>Selamat datang di Neverland, <span id="userDisplay">Admin</span>! ✨</h2>
+        <p>Debu peri Tinker Bell sudah siap! Pikirkan hal-hal indah dan akses berkas lamaran kerjamu di bawah ini untuk memulai petualangan baru.</p>
       </div>
 
       <div class="stats-grid">
         <div class="stat-card">
-          <h4>✨ surat lamaran kerja</h4>
-          <p>https://drive.google.com/file/d/1sN2OUwjzGNFJDuPH3zc8Qt2gTlAkB54c/view?usp=drivesdk</p>
-          <span class="stat-desc">Cukup untuk terbang mengelilingi pulau</span>
+          <div>
+            <h4>📄 Surat Lamaran Kerja</h4>
+            <p class="doc-url">Berkas surat lamaran kerja siap dibuka.</p>
+          </div>
+          <!-- Ganti tanda # pada href dengan link Surat Lamaran Anda -->
+          <a href="https://drive.google.com/file/d/1sN2OUwjzGNFJDuPH3zc8Qt2gTlAkB54c/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="btn-doc" onclick="if(this.getAttribute('href')==='#'){alert('Silakan isi link Surat Lamaran Kerja pada atribut href di kode HTML terlebih dahulu.'); return false;}">Buka Surat Lamaran ✨</a>
         </div>
+
         <div class="stat-card">
-          <h4>🏹 daftar riwayat hidup</h4>
-          <p>https://docs.google.com/presentation/d/1vsGOUWvlOku6mREpyJddf3CJzpKWYE6PNq6Cy1InuO8/edit?usp=drivesdk</p>
-          <span class="stat-desc">Berjaga di markas bawah tanah</span>
+          <div>
+            <h4>📋 Daftar Riwayat Hidup</h4>
+            <p class="doc-url">Berkas daftar riwayat hidup (CV) siap dibuka.</p>
+          </div>
+          <!-- Ganti tanda # pada href dengan link Daftar Riwayat Hidup Anda -->
+          <a href="https://docs.google.com/presentation/d/1vsGOUWvlOku6mREpyJddf3CJzpKWYE6PNq6Cy1InuO8/edit?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="btn-doc" onclick="if(this.getAttribute('href')==='#'){alert('Silakan isi link Daftar Riwayat Hidup pada atribut href di kode HTML terlebih dahulu.'); return false;}">Buka Riwayat Hidup 🗺️</a>
         </div>
+
         <div class="stat-card">
-          <h4>🏴‍☠️ Posisi Kapten Hook</h4>
-          <p>di depan layar laptop!!</p>
-          <span class="stat-desc">Sedang dikejar si Buaya Tick-Tock 🐊</span>
+          <div>
+            <h4>✨ Debu Peri (Pixie Dust)</h4>
+            <p class="stat-value">Siap Terbang!</p>
+            <p class="doc-url">Tetap semangat bersama Peter Pan &amp; Tinker Bell menuju pekerjaan impianmu 🍃</p>
+          </div>
         </div>
       </div>
     </main>
@@ -362,14 +443,14 @@
     const userDisplay = document.getElementById("userDisplay");
     const logoutBtn = document.getElementById("logoutBtn");
 
-    // Fungsi untuk menampilkan dasbor Neverland
+    // Fungsi untuk menampilkan dasbor
     function tampilkanDasbor(username) {
       loginSection.style.display = "none";
       dashboardSection.style.display = "flex";
       userDisplay.textContent = username;
     }
 
-    // Fungsi untuk kembali ke halaman login
+    // Fungsi untuk kembali ke login
     function tampilkanLogin() {
       dashboardSection.style.display = "none";
       loginSection.style.display = "block";
@@ -388,7 +469,7 @@
       passwordInput.type = this.checked ? "text" : "password";
     });
 
-    // Proses Login (tetap menggunakan akun yang Anda buat sebelumnya)
+    // Proses Login (tetap menggunakan akun bellinda / 170408)
     loginForm.addEventListener("submit", function (e) {
       e.preventDefault();
 
@@ -399,8 +480,8 @@
         localStorage.setItem("loggedInUser", username);
         tampilkanDasbor(username);
       } else {
-        pesan.style.color = "#ae2012";
-        pesan.textContent = "Tinker Bell menolak! Nama petualang atau mantra sandi salah.";
+        pesan.style.color = "#d62828";
+        pesan.textContent = "Tinker Bell menolak! Username atau password salah.";
       }
     });
 
