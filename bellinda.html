@@ -3,211 +3,354 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login & Dasbor Sederhana</title>
+  <title>Gerbang Neverland - Peter Pan</title>
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Quicksand:wght@400;600;700&display=swap');
+
     * {
       box-sizing: border-box;
-      font-family: Arial, sans-serif;
+      font-family: 'Quicksand', Arial, sans-serif;
     }
+
     body {
-      background-color: #f4f4f9;
+      /* Langit malam menuju Neverland */
+      background: radial-gradient(circle at top right, #1d3557 0%, #0b132b 60%, #060914 100%);
       margin: 0;
       min-height: 100vh;
       display: flex;
       justify-content: center;
       align-items: center;
+      color: #2b2d42;
+      position: relative;
+      overflow-x: hidden;
     }
 
+    /* Efek bintang & debu peri di latar belakang */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(2px 2px at 15% 20%, #ffd166, transparent),
+        radial-gradient(1.5px 1.5px at 35% 75%, #ffffff, transparent),
+        radial-gradient(2.5px 2.5px at 78% 15%, #ffd166, transparent),
+        radial-gradient(1.5px 1.5px at 85% 65%, #ffffff, transparent),
+        radial-gradient(2px 2px at 55% 40%, #ffe699, transparent),
+        radial-gradient(1px 1px at 25% 50%, #ffffff, transparent),
+        radial-gradient(2px 2px at 90% 88%, #ffd166, transparent),
+        radial-gradient(1.5px 1.5px at 10% 85%, #ffffff, transparent);
+      opacity: 0.85;
+      animation: twinkle 4s infinite alternate ease-in-out;
+    }
 
-    /* --- STYLE LOGIN --- */
+    @keyframes twinkle {
+      0% { opacity: 0.55; }
+      100% { opacity: 1; }
+    }
+
+    h1, h2, h3, .font-story {
+      font-family: 'Cinzel', Georgia, serif;
+    }
+
+    /* --- STYLE LOGIN (PARCHMENT / PERKAMEN AJAIB) --- */
     .login-box {
-      background: #ffffff;
-      padding: 28px;
-      border-radius: 8px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-      width: 100%;
-      max-width: 340px;
+      position: relative;
+      z-index: 1;
+      background: #fdf8ec;
+      padding: 32px 28px;
+      border-radius: 14px;
+      border: 2px solid #d4a373;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 25px rgba(255, 209, 102, 0.2);
+      width: 92%;
+      max-width: 370px;
     }
+
+    .peter-badge {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
     .login-box h2 {
       margin-top: 0;
-      margin-bottom: 20px;
+      margin-bottom: 6px;
       text-align: center;
-      color: #333;
+      color: #1b4332;
+      font-size: 24px;
     }
+
+    .subtitle {
+      text-align: center;
+      font-size: 13px;
+      color: #6c584c;
+      font-style: italic;
+      margin-top: 0;
+      margin-bottom: 22px;
+    }
+
     .form-group {
       margin-bottom: 16px;
     }
+
     .form-group label {
       display: block;
       margin-bottom: 6px;
       font-size: 14px;
-      color: #555;
+      font-weight: 700;
+      color: #2d6a4f;
     }
+
     .form-group input {
       width: 100%;
-      padding: 10px;
-      border: 1px solid #ccc;
-      border-radius: 4px;
+      padding: 10px 12px;
+      border: 1.5px solid #cbb392;
+      border-radius: 6px;
       font-size: 14px;
+      background-color: #fffdf7;
+      color: #2b2d42;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
+
+    .form-group input:focus {
+      border-color: #2d6a4f;
+      box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.15);
+    }
+
     .show-pass {
       display: flex;
       align-items: center;
       gap: 6px;
       margin-top: 8px;
       font-size: 13px;
-      color: #555;
+      color: #5c4d42;
       cursor: pointer;
     }
+
     .show-pass input {
       width: auto;
       margin: 0;
+      accent-color: #2d6a4f;
     }
+
     .btn-login {
       width: 100%;
-      padding: 10px;
-      background-color: #2563eb;
-      color: #fff;
-      border: none;
-      border-radius: 4px;
+      padding: 12px;
+      background: linear-gradient(135deg, #2d6a4f, #1b4332);
+      color: #ffd166;
+      border: 1px solid #ffd166;
+      border-radius: 8px;
       font-size: 15px;
+      font-weight: 700;
       cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.2s;
+      letter-spacing: 0.5px;
     }
+
     .btn-login:hover {
-      background-color: #1d4ed8;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 15px rgba(255, 209, 102, 0.35);
     }
+
     #pesan {
       margin-top: 14px;
       text-align: center;
-      font-size: 14px;
-      font-weight: bold;
+      font-size: 13px;
+      font-weight: 700;
     }
 
-
-    /* --- STYLE DASBOR --- */
+    /* --- STYLE DASBOR NEVERLAND --- */
     .dashboard-container {
+      position: relative;
+      z-index: 1;
       display: none; /* Disembunyikan sebelum login */
       width: 100%;
       min-height: 100vh;
       flex-direction: column;
     }
+
     .navbar {
-      background-color: #1e293b;
-      color: #fff;
+      background: rgba(15, 41, 30, 0.92);
+      border-bottom: 2px solid #d4a373;
+      color: #fdf8ec;
       padding: 16px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      backdrop-filter: blur(6px);
     }
+
+    .navbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
     .navbar h3 {
       margin: 0;
-      font-size: 18px;
+      font-size: 19px;
+      color: #ffd166;
+      letter-spacing: 0.5px;
     }
+
     .btn-logout {
-      background-color: #ef4444;
-      color: #fff;
-      border: none;
-      padding: 8px 14px;
-      border-radius: 4px;
+      background-color: #9b2226;
+      color: #fdf8ec;
+      border: 1px solid #e9c46a;
+      padding: 8px 16px;
+      border-radius: 6px;
       cursor: pointer;
-      font-size: 14px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: background-color 0.2s;
     }
+
     .btn-logout:hover {
-      background-color: #dc2626;
+      background-color: #ae2012;
     }
+
     .dashboard-content {
-      padding: 24px;
-      max-width: 900px;
+      padding: 28px 24px;
+      max-width: 920px;
       width: 100%;
       margin: 0 auto;
     }
+
     .welcome-card {
-      background: #fff;
-      padding: 20px;
-      border-radius: 8px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-      margin-bottom: 20px;
+      background: #fdf8ec;
+      border: 2px solid #d4a373;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      margin-bottom: 24px;
+      position: relative;
     }
+
+    .welcome-card h2 {
+      margin: 0 0 8px 0;
+      color: #1b4332;
+    }
+
+    .welcome-card p {
+      margin: 0;
+      color: #5c4d42;
+      font-size: 15px;
+    }
+
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
     }
+
     .stat-card {
-      background: #fff;
+      background: #fdf8ec;
+      border: 2px solid #d4a373;
       padding: 20px;
-      border-radius: 8px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+      transition: transform 0.2s, box-shadow 0.2s;
     }
+
+    .stat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 24px rgba(255, 209, 102, 0.25);
+    }
+
     .stat-card h4 {
-      margin: 0 0 8px 0;
-      color: #64748b;
+      margin: 0 0 10px 0;
+      color: #2d6a4f;
       font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
     }
+
     .stat-card p {
-      margin: 0;
-      font-size: 24px;
-      font-weight: bold;
-      color: #0f172a;
+      margin: 0 0 6px 0;
+      font-size: 22px;
+      font-weight: 700;
+      color: #1b4332;
+    }
+
+    .stat-desc {
+      font-size: 13px;
+      color: #6c584c;
     }
   </style>
 </head>
 <body>
 
-
   <!-- HALAMAN LOGIN -->
   <div class="login-box" id="loginSection">
-    <h2>Login</h2>
+    <div class="peter-badge">
+      <!-- Ikon Topi Peter Pan & Bintang -->
+      <svg width="56" height="56" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="32" cy="32" r="30" fill="#1b4332" stroke="#ffd166" stroke-width="2"/>
+        <!-- Bulu merah di topi -->
+        <path d="M40 28C47 18 52 13 52 13C49 19 45 25 43 31Z" fill="#d62828"/>
+        <!-- Topi Peter Pan -->
+        <path d="M14 40L32 16L48 40C40 43 24 43 14 40Z" fill="#40916c" stroke="#ffd166" stroke-width="1.5"/>
+        <path d="M12 40C24 46 40 46 50 40" stroke="#ffd166" stroke-width="2" stroke-linecap="round"/>
+        <!-- Bintang kedua di sebelah kanan -->
+        <path d="M19 19L20.5 22.5L24 24L20.5 25.5L19 29L17.5 25.5L14 24L17.5 22.5Z" fill="#ffd166"/>
+      </svg>
+    </div>
+    <h2>Gerbang Neverland</h2>
+    <p class="subtitle">"Bintang kedua di sebelah kanan, lurus terus sampai pagi."</p>
+
     <form id="loginForm">
       <div class="form-group">
-        <label for="username">Username</label>
-        <input type="text" id="username" placeholder="Masukkan: admin" required>
+        <label for="username">Nama Petualang</label>
+        <input type="text" id="username" placeholder="Masukkan username..." required>
       </div>
       <div class="form-group">
-        <label for="password">Password</label>
-        <input type="password" id="password" placeholder="Masukkan: 12345" required>
+        <label for="password">Mantra Sandi</label>
+        <input type="password" id="password" placeholder="Masukkan kata sandi..." required>
         <label class="show-pass">
-          <input type="checkbox" id="togglePassword"> Tampilkan password
+          <input type="checkbox" id="togglePassword"> Tampilkan mantra sandi
         </label>
       </div>
-      <button type="submit" class="btn-login">Masuk</button>
+      <button type="submit" class="btn-login">Terbang ke Neverland ✨</button>
       <p id="pesan"></p>
     </form>
   </div>
 
-
   <!-- HALAMAN DASBOR -->
   <div class="dashboard-container" id="dashboardSection">
     <nav class="navbar">
-      <h3>Dasbor Aplikasi</h3>
-      <button class="btn-logout" id="logoutBtn">Keluar</button>
+      <div class="navbar-brand">
+        <span>✨</span>
+        <h3>Peta Ajaib Neverland</h3>
+      </div>
+      <button class="btn-logout" id="logoutBtn">Kembali ke London</button>
     </nav>
-
 
     <main class="dashboard-content">
       <div class="welcome-card">
-        <h2>Selamat datang, <span id="userDisplay">Admin</span>!</h2>
-        <p>Anda berhasil masuk ke halaman utama dasbor.</p>
+        <h2>Selamat datang di Neverland, <span id="userDisplay">Petualang</span>!</h2>
+        <p>Pikirkan hal-hal indah, percikkan sedikit debu peri Tinker Bell, dan bersiaplah untuk berpetualang.</p>
       </div>
-
 
       <div class="stats-grid">
         <div class="stat-card">
-          <h4>surat lamaran kerja</h4>
-          <p>https://drive.google.com/file/d/1sN2OUwjzGNFJDuPH3zc8Qt2gTlAkB54c/view?usp=drivesdk</p>
+          <h4>✨ Debu Peri (Pixie Dust)</h4>
+          <p>98% Penuh</p>
+          <span class="stat-desc">Cukup untuk terbang mengelilingi pulau</span>
         </div>
         <div class="stat-card">
-          <h4>daftar riwayat hidup</h4>
-          <p>https://docs.google.com/presentation/d/1vsGOUWvlOku6mREpyJddf3CJzpKWYE6PNq6Cy1InuO8/edit?usp=drivesdk</p>
+          <h4>🏹 Pasukan Lost Boys</h4>
+          <p>6 Anak Aktif</p>
+          <span class="stat-desc">Berjaga di markas bawah tanah</span>
         </div>
         <div class="stat-card">
-          <h4>-</h4>
-          <p>-</p>
+          <h4>🏴‍☠️ Posisi Kapten Hook</h4>
+          <p>Teluk Buaya</p>
+          <span class="stat-desc">Sedang dikejar si Buaya Tick-Tock 🐊</span>
         </div>
       </div>
     </main>
   </div>
-
 
   <script>
     const loginSection = document.getElementById("loginSection");
@@ -219,16 +362,14 @@
     const userDisplay = document.getElementById("userDisplay");
     const logoutBtn = document.getElementById("logoutBtn");
 
-
-    // Fungsi untuk menampilkan dasbor
+    // Fungsi untuk menampilkan dasbor Neverland
     function tampilkanDasbor(username) {
       loginSection.style.display = "none";
       dashboardSection.style.display = "flex";
       userDisplay.textContent = username;
     }
 
-
-    // Fungsi untuk kembali ke login
+    // Fungsi untuk kembali ke halaman login
     function tampilkanLogin() {
       dashboardSection.style.display = "none";
       loginSection.style.display = "block";
@@ -236,38 +377,32 @@
       pesan.textContent = "";
     }
 
-
     // Cek apakah user sudah login sebelumnya saat halaman dibuka/di-refresh
     const savedUser = localStorage.getItem("loggedInUser");
     if (savedUser) {
       tampilkanDasbor(savedUser);
     }
 
-
     // Toggle tampilkan/sembunyikan password
     togglePassword.addEventListener("change", function () {
       passwordInput.type = this.checked ? "text" : "password";
     });
 
-
-    // Proses Login
+    // Proses Login (tetap menggunakan akun yang Anda buat sebelumnya)
     loginForm.addEventListener("submit", function (e) {
       e.preventDefault();
 
-
       const username = document.getElementById("username").value.trim();
       const password = passwordInput.value;
-
 
       if (username === "bellinda" && password === "170408") {
         localStorage.setItem("loggedInUser", username);
         tampilkanDasbor(username);
       } else {
-        pesan.style.color = "red";
-        pesan.textContent = "Username atau password salah!";
+        pesan.style.color = "#ae2012";
+        pesan.textContent = "Tinker Bell menolak! Nama petualang atau mantra sandi salah.";
       }
     });
-
 
     // Proses Logout
     logoutBtn.addEventListener("click", function () {
@@ -275,7 +410,6 @@
       tampilkanLogin();
     });
   </script>
-
 
 </body>
 </html>
