@@ -3,211 +3,425 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login & Dasbor Sederhana</title>
+  <title>Rainbow Ruby - Portal Desa Pelangi</title>
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap');
+
     * {
       box-sizing: border-box;
-      font-family: Arial, sans-serif;
+      font-family: 'Quicksand', Arial, sans-serif;
     }
+
     body {
-      background-color: #f4f4f9;
+      /* Langit cerah pastel khas Desa Pelangi */
+      background: linear-gradient(135deg, #bae6fd 0%, #fbcfe8 50%, #ddd6fe 100%);
       margin: 0;
       min-height: 100vh;
       display: flex;
       justify-content: center;
       align-items: center;
+      color: #3b2f4a;
+      position: relative;
+      overflow-x: hidden;
     }
 
+    /* Dekorasi awan & bintang pelangi di latar belakang */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle at 12% 20%, rgba(255, 255, 255, 0.7) 0%, transparent 18%),
+        radial-gradient(circle at 85% 18%, rgba(255, 255, 255, 0.7) 0%, transparent 20%),
+        radial-gradient(circle at 75% 82%, rgba(255, 255, 255, 0.6) 0%, transparent 22%),
+        radial-gradient(3px 3px at 25% 70%, #ffd166, transparent),
+        radial-gradient(3px 3px at 60% 25%, #ff4d6d, transparent),
+        radial-gradient(3px 3px at 88% 55%, #4cc9f0, transparent);
+    }
+
+    h1, h2, h3, .btn-login {
+      font-family: 'Fredoka', Arial, sans-serif;
+    }
 
     /* --- STYLE LOGIN --- */
     .login-box {
+      position: relative;
+      z-index: 1;
       background: #ffffff;
-      padding: 28px;
-      border-radius: 8px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-      width: 100%;
-      max-width: 340px;
+      padding: 36px 28px 28px;
+      border-radius: 22px;
+      box-shadow: 0 12px 32px rgba(230, 25, 75, 0.16);
+      width: 92%;
+      max-width: 370px;
+      overflow: hidden;
+      border: 2px solid #ffe4ec;
     }
+
+    /* Garis pelangi di bagian atas kotak login */
+    .login-box::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 8px;
+      background: linear-gradient(90deg, #ff4d6d, #ff9e00, #ffd166, #06d6a0, #4cc9f0, #9b5de5);
+    }
+
+    .ruby-badge {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 8px;
+    }
+
     .login-box h2 {
       margin-top: 0;
-      margin-bottom: 20px;
+      margin-bottom: 6px;
       text-align: center;
-      color: #333;
+      color: #e6194b;
+      font-size: 26px;
     }
+
+    .subtitle {
+      text-align: center;
+      font-size: 13px;
+      color: #7c698c;
+      margin-top: 0;
+      margin-bottom: 22px;
+    }
+
     .form-group {
       margin-bottom: 16px;
     }
+
     .form-group label {
       display: block;
       margin-bottom: 6px;
       font-size: 14px;
-      color: #555;
+      font-weight: 700;
+      color: #5b3e70;
     }
+
     .form-group input {
       width: 100%;
-      padding: 10px;
-      border: 1px solid #ccc;
-      border-radius: 4px;
+      padding: 11px 14px;
+      border: 2px solid #f3d5e5;
+      border-radius: 12px;
       font-size: 14px;
+      background-color: #fffafd;
+      color: #3b2f4a;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
+
+    .form-group input:focus {
+      border-color: #ff4d6d;
+      box-shadow: 0 0 0 3px rgba(255, 77, 109, 0.15);
+    }
+
     .show-pass {
       display: flex;
       align-items: center;
       gap: 6px;
       margin-top: 8px;
       font-size: 13px;
-      color: #555;
+      color: #6b5b7b;
       cursor: pointer;
     }
+
     .show-pass input {
       width: auto;
       margin: 0;
+      accent-color: #e6194b;
     }
+
     .btn-login {
       width: 100%;
-      padding: 10px;
-      background-color: #2563eb;
-      color: #fff;
+      padding: 12px;
+      background: linear-gradient(135deg, #ff4d6d, #e6194b);
+      color: #ffffff;
       border: none;
-      border-radius: 4px;
-      font-size: 15px;
+      border-radius: 14px;
+      font-size: 16px;
+      letter-spacing: 0.4px;
       cursor: pointer;
+      box-shadow: 0 5px 15px rgba(230, 25, 75, 0.3);
+      transition: transform 0.15s, box-shadow 0.2s;
     }
+
     .btn-login:hover {
-      background-color: #1d4ed8;
+      transform: translateY(-2px);
+      box-shadow: 0 7px 20px rgba(230, 25, 75, 0.4);
     }
+
     #pesan {
       margin-top: 14px;
       text-align: center;
-      font-size: 14px;
-      font-weight: bold;
+      font-size: 13px;
+      font-weight: 700;
     }
 
-
-    /* --- STYLE DASBOR --- */
+    /* --- STYLE DASBOR RAINBOW RUBY --- */
     .dashboard-container {
+      position: relative;
+      z-index: 1;
       display: none; /* Disembunyikan sebelum login */
       width: 100%;
       min-height: 100vh;
       flex-direction: column;
     }
+
     .navbar {
-      background-color: #1e293b;
+      background: linear-gradient(90deg, #e6194b, #ff5d8f);
       color: #fff;
       padding: 16px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      position: relative;
+      box-shadow: 0 4px 16px rgba(230, 25, 75, 0.2);
     }
+
+    /* Garis pelangi di bawah navbar */
+    .navbar::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #ff4d6d, #ff9e00, #ffd166, #06d6a0, #4cc9f0, #9b5de5);
+    }
+
+    .navbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
     .navbar h3 {
       margin: 0;
-      font-size: 18px;
+      font-size: 20px;
+      letter-spacing: 0.4px;
     }
+
     .btn-logout {
-      background-color: #ef4444;
-      color: #fff;
+      background-color: #ffd166;
+      color: #5a1846;
       border: none;
-      padding: 8px 14px;
-      border-radius: 4px;
+      padding: 8px 16px;
+      border-radius: 20px;
       cursor: pointer;
-      font-size: 14px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: transform 0.15s, background-color 0.2s;
     }
+
     .btn-logout:hover {
-      background-color: #dc2626;
+      background-color: #ffe08a;
+      transform: scale(1.04);
     }
+
     .dashboard-content {
-      padding: 24px;
-      max-width: 900px;
+      padding: 28px 24px;
+      max-width: 940px;
       width: 100%;
       margin: 0 auto;
     }
+
     .welcome-card {
-      background: #fff;
-      padding: 20px;
-      border-radius: 8px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-      margin-bottom: 20px;
+      background: rgba(255, 255, 255, 0.96);
+      padding: 24px;
+      border-radius: 20px;
+      border: 2px solid #fbcfe8;
+      box-shadow: 0 8px 24px rgba(155, 93, 229, 0.12);
+      margin-bottom: 24px;
     }
+
+    .welcome-card h2 {
+      margin: 0 0 8px 0;
+      color: #e6194b;
+      font-size: 24px;
+    }
+
+    .welcome-card p {
+      margin: 0;
+      color: #5b4b6a;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
     }
+
     .stat-card {
-      background: #fff;
-      padding: 20px;
-      border-radius: 8px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      position: relative;
+      background: rgba(255, 255, 255, 0.96);
+      padding: 24px 20px 20px;
+      border-radius: 18px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, box-shadow 0.2s;
     }
+
+    .stat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 26px rgba(230, 25, 75, 0.18);
+    }
+
+    /* Aksen warna-warni berbeda di atas tiap kartu */
+    .stat-card:nth-child(1)::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 6px;
+      background: linear-gradient(90deg, #ff4d6d, #ff9e00);
+    }
+    .stat-card:nth-child(2)::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 6px;
+      background: linear-gradient(90deg, #06d6a0, #4cc9f0);
+    }
+    .stat-card:nth-child(3)::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 6px;
+      background: linear-gradient(90deg, #9b5de5, #f15bb5);
+    }
+
     .stat-card h4 {
-      margin: 0 0 8px 0;
-      color: #64748b;
+      margin: 0 0 10px 0;
+      color: #e6194b;
       font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
     }
-    .stat-card p {
-      margin: 0;
-      font-size: 24px;
-      font-weight: bold;
-      color: #0f172a;
+
+    .stat-value {
+      margin: 0 0 8px 0;
+      font-size: 20px;
+      font-weight: 700;
+      color: #3b2f4a;
+    }
+
+    .doc-url {
+      font-size: 12px;
+      color: #7c698c;
+      word-break: break-all;
+      margin: 0 0 14px 0;
+      line-height: 1.4;
+    }
+
+    .btn-doc {
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      background: linear-gradient(135deg, #4cc9f0, #9b5de5);
+      color: #ffffff;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+
+    .btn-doc:hover {
+      opacity: 0.92;
+      transform: scale(1.02);
     }
   </style>
 </head>
 <body>
 
-
   <!-- HALAMAN LOGIN -->
   <div class="login-box" id="loginSection">
-    <h2>Login</h2>
+    <div class="ruby-badge">
+      <!-- Ikon Pelangi & Permata Rubi -->
+      <svg width="70" height="54" viewBox="0 0 70 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10 40C10 24.5 21.2 12 35 12C48.8 12 60 24.5 60 40" stroke="#ff4d6d" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M16 40C16 27.8 24.5 18 35 18C45.5 18 54 27.8 54 40" stroke="#ffd166" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M22 40C22 31.2 27.8 24 35 24C42.2 24 48 31.2 48 40" stroke="#06d6a0" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M28 40C28 34.5 31.1 30 35 30C38.9 30 42 34.5 42 40" stroke="#4cc9f0" stroke-width="4.5" stroke-linecap="round"/>
+        <!-- Awan kiri & kanan -->
+        <circle cx="12" cy="41" r="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+        <circle cx="18" cy="42" r="5" fill="#ffffff"/>
+        <circle cx="58" cy="41" r="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+        <circle cx="52" cy="42" r="5" fill="#ffffff"/>
+        <!-- Hati Rubi di tengah -->
+        <path d="M35 48C35 48 27 42.5 27 37.5C27 35 29 33 31.5 33C33.1 33 34.4 33.9 35 35.1C35.6 33.9 36.9 33 38.5 33C41 33 43 35 43 37.5C43 42.5 35 48 35 48Z" fill="#e6194b" stroke="#ffffff" stroke-width="1.5"/>
+      </svg>
+    </div>
+
+    <h2>Rainbow Ruby</h2>
+    <p class="subtitle">"Desa Pelangi memanggil! Saatnya beraksi dengan Koper Ajaib ✨"</p>
+
     <form id="loginForm">
       <div class="form-group">
-        <label for="username">Username</label>
-        <input type="text" id="username" placeholder="Masukkan: admin" required>
+        <label for="username">Nama Sahabat (Username)</label>
+        <input type="text" id="username" placeholder="Masukkan username..." required>
       </div>
       <div class="form-group">
-        <label for="password">Password</label>
-        <input type="password" id="password" placeholder="Masukkan: 12345" required>
+        <label for="password">Kata Sandi Pelangi</label>
+        <input type="password" id="password" placeholder="Masukkan kata sandi..." required>
         <label class="show-pass">
-          <input type="checkbox" id="togglePassword"> Tampilkan password
+          <input type="checkbox" id="togglePassword"> Tampilkan kata sandi
         </label>
       </div>
-      <button type="submit" class="btn-login">Masuk</button>
+      <button type="submit" class="btn-login">Buka Gerbang Pelangi 🌈</button>
       <p id="pesan"></p>
     </form>
   </div>
 
-
   <!-- HALAMAN DASBOR -->
   <div class="dashboard-container" id="dashboardSection">
     <nav class="navbar">
-      <h3>Dasbor Aplikasi</h3>
+      <div class="navbar-brand">
+        <span>🌈</span>
+        <h3>Rainbow Village — Dasbor Ruby</h3>
+      </div>
       <button class="btn-logout" id="logoutBtn">Keluar</button>
     </nav>
 
-
     <main class="dashboard-content">
       <div class="welcome-card">
-        <h2>Selamat datang, <span id="userDisplay">Admin</span>!</h2>
-        <p>Anda berhasil masuk ke halaman utama dasbor.</p>
+        <h2>Selamat datang di Desa Pelangi, <span id="userDisplay">Admin</span>! 🧸✨</h2>
+        <p>Koper Pelangi sudah siap! Seperti Rainbow Ruby yang siap mencoba berbagai profesi, berkas lamaran kerjamu tersedia di bawah ini.</p>
       </div>
-
 
       <div class="stats-grid">
         <div class="stat-card">
-          <h4>surat lamaran kerja</h4>
-          <p>https://ap.wps.com/cms/docs/d/cbPaee4BUPc4XcYm?sa=601.1074&refer=copylink</p>
+          <div>
+            <h4>📄 Surat Lamaran Kerja</h4>
+            <p class="doc-url">https://ap.wps.com/cms/docs/d/cbPaee4BUPc4XcYm?sa=601.1074&refer=copylink</p>
+          </div>
+          <a href="https://ap.wps.com/cms/docs/d/cbPaee4BUPc4XcYm?sa=601.1074&refer=copylink" target="_blank" rel="noopener noreferrer" class="btn-doc">Buka Surat Lamaran 🌈</a>
         </div>
+
         <div class="stat-card">
-          <h4>daftar riwayat hidup</h4>
-          <p>https://ap.wps.com/cms/docs/d/cbPaeoxVO7gn6mlN?sa=601.1074&refer=copylink</p>
+          <div>
+            <h4>📋 Daftar Riwayat Hidup</h4>
+            <p class="doc-url">https://ap.wps.com/cms/docs/d/cbPaeoxVO7gn6mlN?sa=601.1074&refer=copylink</p>
+          </div>
+          <a href="https://ap.wps.com/cms/docs/d/cbPaeoxVO7gn6mlN?sa=601.1074&refer=copylink" target="_blank" rel="noopener noreferrer" class="btn-doc">Buka Riwayat Hidup ✨</a>
         </div>
+
         <div class="stat-card">
-          <h4>-</h4>
-          <p>-</p>
+          <div>
+            <h4>🧳 Koper Profesi Ruby</h4>
+            <p class="stat-value">Siap Beraksi!</p>
+            <p class="doc-url">Tetap semangat bersama Choco menuju pekerjaan impianmu 💖</p>
+          </div>
         </div>
       </div>
     </main>
   </div>
-
 
   <script>
     const loginSection = document.getElementById("loginSection");
@@ -219,14 +433,12 @@
     const userDisplay = document.getElementById("userDisplay");
     const logoutBtn = document.getElementById("logoutBtn");
 
-
     // Fungsi untuk menampilkan dasbor
     function tampilkanDasbor(username) {
       loginSection.style.display = "none";
       dashboardSection.style.display = "flex";
       userDisplay.textContent = username;
     }
-
 
     // Fungsi untuk kembali ke login
     function tampilkanLogin() {
@@ -236,38 +448,32 @@
       pesan.textContent = "";
     }
 
-
     // Cek apakah user sudah login sebelumnya saat halaman dibuka/di-refresh
     const savedUser = localStorage.getItem("loggedInUser");
     if (savedUser) {
       tampilkanDasbor(savedUser);
     }
 
-
     // Toggle tampilkan/sembunyikan password
     togglePassword.addEventListener("change", function () {
       passwordInput.type = this.checked ? "text" : "password";
     });
 
-
-    // Proses Login
+    // Proses Login (tetap menggunakan akun Choerunnisa / 10112008)
     loginForm.addEventListener("submit", function (e) {
       e.preventDefault();
-
 
       const username = document.getElementById("username").value.trim();
       const password = passwordInput.value;
 
-
-      if (username === "Choerunnisa" && password === "10112008") {
+      if (username === "choerunnisa" && password === "10112008") {
         localStorage.setItem("loggedInUser", username);
         tampilkanDasbor(username);
       } else {
-        pesan.style.color = "red";
-        pesan.textContent = "Username atau password salah!";
+        pesan.style.color = "#e6194b";
+        pesan.textContent = "Ups! Koper Pelangi belum terbuka. Username atau password salah!";
       }
     });
-
 
     // Proses Logout
     logoutBtn.addEventListener("click", function () {
@@ -275,7 +481,6 @@
       tampilkanLogin();
     });
   </script>
-
 
 </body>
 </html>
