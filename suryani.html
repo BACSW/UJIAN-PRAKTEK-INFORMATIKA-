@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BoBoiBoy - Portal Kuasa Elemental</title>
+  <title>BoBoiBoy - Portal Markas TAPOPS</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap');
 
@@ -13,8 +13,8 @@
     }
 
     body {
-      /* Latar energi langit & petir khas BoBoiBoy */
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 45%, #7c2d12 100%);
+      /* Langit cerah khas Pulau Rintis & energi BoBoiBoy */
+      background: linear-gradient(135deg, #bae6fd 0%, #fed7aa 50%, #fef08a 100%);
       margin: 0;
       min-height: 100vh;
       display: flex;
@@ -25,16 +25,19 @@
       overflow-x: hidden;
     }
 
-    /* Efek cahaya elemental di latar belakang */
+    /* Dekorasi awan & percikan energi elemental di latar belakang */
     body::before {
       content: "";
       position: fixed;
       inset: 0;
       pointer-events: none;
       background-image:
-        radial-gradient(circle at 15% 20%, rgba(255, 115, 0, 0.25) 0%, transparent 25%),
-        radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.22) 0%, transparent 25%),
-        radial-gradient(circle at 70% 85%, rgba(250, 204, 21, 0.2) 0%, transparent 25%);
+        radial-gradient(circle at 12% 20%, rgba(255, 255, 255, 0.75) 0%, transparent 18%),
+        radial-gradient(circle at 85% 18%, rgba(255, 255, 255, 0.75) 0%, transparent 20%),
+        radial-gradient(circle at 75% 82%, rgba(255, 255, 255, 0.65) 0%, transparent 22%),
+        radial-gradient(3px 3px at 25% 70%, #ea580c, transparent),
+        radial-gradient(3px 3px at 60% 25%, #ef4444, transparent),
+        radial-gradient(3px 3px at 88% 55%, #0284c7, transparent);
     }
 
     h1, h2, h3, .btn-login {
@@ -47,15 +50,15 @@
       z-index: 1;
       background: #ffffff;
       padding: 36px 28px 28px;
-      border-radius: 20px;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      border-radius: 22px;
+      box-shadow: 0 12px 32px rgba(234, 88, 12, 0.18);
       width: 92%;
       max-width: 370px;
       overflow: hidden;
       border: 2px solid #fed7aa;
     }
 
-    /* Garis elemental BoBoiBoy di bagian atas kotak login */
+    /* Garis kuasa elemental di bagian atas kotak login */
     .login-box::before {
       content: "";
       position: absolute;
@@ -63,10 +66,10 @@
       left: 0;
       right: 0;
       height: 8px;
-      background: linear-gradient(90deg, #ff6b00, #facc15, #ef4444, #0ea5e9, #a855f7);
+      background: linear-gradient(90deg, #ff6b00, #facc15, #ef4444, #0ea5e9, #22c55e, #a855f7);
     }
 
-    .boboiboy-badge {
+    .hero-badge {
       display: flex;
       justify-content: center;
       margin-bottom: 8px;
@@ -77,8 +80,7 @@
       margin-bottom: 6px;
       text-align: center;
       color: #ea580c;
-      font-size: 27px;
-      letter-spacing: 0.4px;
+      font-size: 26px;
     }
 
     .subtitle {
@@ -87,7 +89,6 @@
       color: #64748b;
       margin-top: 0;
       margin-bottom: 22px;
-      font-weight: 600;
     }
 
     .form-group {
@@ -105,18 +106,18 @@
     .form-group input {
       width: 100%;
       padding: 11px 14px;
-      border: 2px solid #e2e8f0;
+      border: 2px solid #fed7aa;
       border-radius: 12px;
       font-size: 14px;
       background-color: #fffaf5;
-      color: #0f172a;
+      color: #1e293b;
       outline: none;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
 
     .form-group input:focus {
       border-color: #ff6b00;
-      box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.18);
+      box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.16);
     }
 
     .show-pass {
@@ -143,15 +144,15 @@
       border: none;
       border-radius: 14px;
       font-size: 16px;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
       cursor: pointer;
-      box-shadow: 0 5px 15px rgba(234, 88, 12, 0.35);
+      box-shadow: 0 5px 15px rgba(234, 88, 12, 0.3);
       transition: transform 0.15s, box-shadow 0.2s;
     }
 
     .btn-login:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(234, 88, 12, 0.48);
+      box-shadow: 0 7px 20px rgba(234, 88, 12, 0.4);
     }
 
     #pesan {
@@ -172,14 +173,14 @@
     }
 
     .navbar {
-      background: linear-gradient(90deg, #0f172a, #1e293b, #c2410c);
+      background: linear-gradient(90deg, #ea580c, #ff7b00);
       color: #fff;
       padding: 16px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       position: relative;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 4px 16px rgba(234, 88, 12, 0.22);
     }
 
     /* Garis kuasa elemental di bawah navbar */
@@ -190,7 +191,7 @@
       left: 0;
       right: 0;
       height: 5px;
-      background: linear-gradient(90deg, #ff6b00, #facc15, #ef4444, #0ea5e9, #22c55e);
+      background: linear-gradient(90deg, #ff6b00, #facc15, #ef4444, #0ea5e9, #22c55e, #a855f7);
     }
 
     .navbar-brand {
@@ -203,12 +204,11 @@
       margin: 0;
       font-size: 20px;
       letter-spacing: 0.4px;
-      color: #fef08a;
     }
 
     .btn-logout {
       background-color: #facc15;
-      color: #0f172a;
+      color: #1e293b;
       border: none;
       padding: 8px 16px;
       border-radius: 20px;
@@ -233,9 +233,9 @@
     .welcome-card {
       background: rgba(255, 255, 255, 0.96);
       padding: 24px;
-      border-radius: 18px;
-      border: 2px solid #fdba74;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      border-radius: 20px;
+      border: 2px solid #fed7aa;
+      box-shadow: 0 8px 24px rgba(234, 88, 12, 0.12);
       margin-bottom: 24px;
     }
 
@@ -254,7 +254,7 @@
 
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
       gap: 18px;
     }
 
@@ -262,8 +262,8 @@
       position: relative;
       background: rgba(255, 255, 255, 0.96);
       padding: 24px 20px 20px;
-      border-radius: 16px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      border-radius: 18px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
       overflow: hidden;
       display: flex;
       flex-direction: column;
@@ -273,10 +273,10 @@
 
     .stat-card:hover {
       transform: translateY(-4px);
-      box-shadow: 0 12px 28px rgba(255, 107, 0, 0.28);
+      box-shadow: 0 10px 26px rgba(234, 88, 12, 0.18);
     }
 
-    /* Aksen warna Elemental: Api/Gempa, Halilintar, Taufan */
+    /* Aksen warna elemental berbeda di atas tiap kartu */
     .stat-card:nth-child(1)::before {
       content: "";
       position: absolute;
@@ -308,409 +308,11 @@
       margin: 0 0 8px 0;
       font-size: 20px;
       font-weight: 700;
-      color: #0f172a;
-    }
-
-    .doc-url {
-      font-size: 13px;
-      color: #64748b;
-      word-break: break-all;
-      margin: 0 0 14px 0;
-      line-height: 1.4;
-    }
-
-    .btn-doc {
-      display: inline-block;
-      text-align: center;
-      text-decoration: none;
-      background: linear-gradient(135deg, #0284c7, #0f172a);
-      color: #ffffff;
-      padding: 9px 14px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 700;
-      transition: opacity 0.2s, transform 0.15s;
-    }
-
-    .btn-doc:hover {
-      opacity: 0.92;
-      transform: scale(1.02);
-    }
-  </style>
-</head>
-<body>
-
-  <!-- HALAMAN LOGIN -->
-  <div class="login-box" id="loginSection">
-    <div class="boboiboy-badge">
-      <!-- Ikon Topi Oranye & Petir BoBoiBoy -->
-      <svg width="76" height="58" viewBox="0 0 76 58" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- Kubah Topi BoBoiBoy -->
-        <path d="M16 36C16 20 25.8 10 38 10C50.2 10 60 20 60 36H16Z" fill="#FF6B00" stroke="#1E293B" stroke-width="2.5"/>
-        <!-- Garis Hitam Topi -->
-        <path d="M16 34H60" stroke="#1E293B" stroke-width="4"/>
-        <!-- Lidah Topi -->
-        <path d="M12 36C12 36 26 42 38 42C50 42 64 36 64 36C64 41 53 46 38 46C23 46 12 41 12 36Z" fill="#334155" stroke="#1E293B" stroke-width="2"/>
-        <!-- Lambang Petir BoBoiBoy -->
-        <path d="M40 15L31 27H37.5L35 35L45 23H38.5L40 15Z" fill="#FACC15" stroke="#1E293B" stroke-width="1.5" stroke-linejoin="round"/>
-      </svg>
-    </div>
-
-    <h2>BoBoiBoy Portal</h2>
-    <p class="subtitle">"Waktunya beraksi! Kuasa Elemental siap digunakan ⚡"</p>
-
-    <form id="loginForm">
-      <div class="form-group">
-        <label for="username">Nama Agen (Username)</label>
-        <input type="text" id="username" placeholder="Masukkan username..." required>
-      </div>
-      <div class="form-group">
-        <label for="password">Kata Sandi TAPOPS</label>
-        <input type="password" id="password" placeholder="Masukkan password..." required>
-        <label class="show-pass">
-          <input type="checkbox" id="togglePassword"> Tampilkan password
-        </label>
-      </div>
-      <button type="submit" class="btn-login">Aktifkan Jam Kuasa ⚡</button>
-      <p id="pesan"></p>
-    </form>
-  </div>
-
-  <!-- HALAMAN DASBOR -->
-  <div class="dashboard-container" id="dashboardSection">
-    <nav class="navbar">
-      <div class="navbar-brand">
-        <span>⚡</span>
-        <h3>TAPOPS — Dasbor BoBoiBoy</h3>
-      </div>
-      <button class="btn-logout" id="logoutBtn">Keluar</button>
-    </nav>
-
-    <main class="dashboard-content">
-      <div class="welcome-card">
-        <h2>Selamat datang, <span id="userDisplay">Admin</span>! ⚡🔥</h2>
-        <p>Terbaik! Anda berhasil masuk ke markas utama dasbor Kuasa Elemental.</p>
-      </div>
-
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div>
-            <h4>📄 Surat Lamaran Kerja</h4>
-            <p class="doc-url"><!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BoBoiBoy - Portal Kuasa Elemental</title>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap');
-
-    * {
-      box-sizing: border-box;
-      font-family: 'Quicksand', Arial, sans-serif;
-    }
-
-    body {
-      /* Latar energi langit & petir khas BoBoiBoy */
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 45%, #7c2d12 100%);
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
       color: #1e293b;
-      position: relative;
-      overflow-x: hidden;
-    }
-
-    /* Efek cahaya elemental di latar belakang */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background-image:
-        radial-gradient(circle at 15% 20%, rgba(255, 115, 0, 0.25) 0%, transparent 25%),
-        radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.22) 0%, transparent 25%),
-        radial-gradient(circle at 70% 85%, rgba(250, 204, 21, 0.2) 0%, transparent 25%);
-    }
-
-    h1, h2, h3, .btn-login {
-      font-family: 'Fredoka', Arial, sans-serif;
-    }
-
-    /* --- STYLE LOGIN --- */
-    .login-box {
-      position: relative;
-      z-index: 1;
-      background: #ffffff;
-      padding: 36px 28px 28px;
-      border-radius: 20px;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
-      width: 92%;
-      max-width: 370px;
-      overflow: hidden;
-      border: 2px solid #fed7aa;
-    }
-
-    /* Garis elemental BoBoiBoy di bagian atas kotak login */
-    .login-box::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 8px;
-      background: linear-gradient(90deg, #ff6b00, #facc15, #ef4444, #0ea5e9, #a855f7);
-    }
-
-    .boboiboy-badge {
-      display: flex;
-      justify-content: center;
-      margin-bottom: 8px;
-    }
-
-    .login-box h2 {
-      margin-top: 0;
-      margin-bottom: 6px;
-      text-align: center;
-      color: #ea580c;
-      font-size: 27px;
-      letter-spacing: 0.4px;
-    }
-
-    .subtitle {
-      text-align: center;
-      font-size: 13px;
-      color: #64748b;
-      margin-top: 0;
-      margin-bottom: 22px;
-      font-weight: 600;
-    }
-
-    .form-group {
-      margin-bottom: 16px;
-    }
-
-    .form-group label {
-      display: block;
-      margin-bottom: 6px;
-      font-size: 14px;
-      font-weight: 700;
-      color: #334155;
-    }
-
-    .form-group input {
-      width: 100%;
-      padding: 11px 14px;
-      border: 2px solid #e2e8f0;
-      border-radius: 12px;
-      font-size: 14px;
-      background-color: #fffaf5;
-      color: #0f172a;
-      outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    .form-group input:focus {
-      border-color: #ff6b00;
-      box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.18);
-    }
-
-    .show-pass {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 8px;
-      font-size: 13px;
-      color: #475569;
-      cursor: pointer;
-    }
-
-    .show-pass input {
-      width: auto;
-      margin: 0;
-      accent-color: #ea580c;
-    }
-
-    .btn-login {
-      width: 100%;
-      padding: 12px;
-      background: linear-gradient(135deg, #ff7b00, #ea580c);
-      color: #ffffff;
-      border: none;
-      border-radius: 14px;
-      font-size: 16px;
-      letter-spacing: 0.5px;
-      cursor: pointer;
-      box-shadow: 0 5px 15px rgba(234, 88, 12, 0.35);
-      transition: transform 0.15s, box-shadow 0.2s;
-    }
-
-    .btn-login:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(234, 88, 12, 0.48);
-    }
-
-    #pesan {
-      margin-top: 14px;
-      text-align: center;
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    /* --- STYLE DASBOR BOBOIBOY --- */
-    .dashboard-container {
-      position: relative;
-      z-index: 1;
-      display: none; /* Disembunyikan sebelum login */
-      width: 100%;
-      min-height: 100vh;
-      flex-direction: column;
-    }
-
-    .navbar {
-      background: linear-gradient(90deg, #0f172a, #1e293b, #c2410c);
-      color: #fff;
-      padding: 16px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: relative;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
-    }
-
-    /* Garis kuasa elemental di bawah navbar */
-    .navbar::after {
-      content: "";
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 5px;
-      background: linear-gradient(90deg, #ff6b00, #facc15, #ef4444, #0ea5e9, #22c55e);
-    }
-
-    .navbar-brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .navbar h3 {
-      margin: 0;
-      font-size: 20px;
-      letter-spacing: 0.4px;
-      color: #fef08a;
-    }
-
-    .btn-logout {
-      background-color: #facc15;
-      color: #0f172a;
-      border: none;
-      padding: 8px 16px;
-      border-radius: 20px;
-      cursor: pointer;
-      font-size: 13px;
-      font-weight: 700;
-      transition: transform 0.15s, background-color 0.2s;
-    }
-
-    .btn-logout:hover {
-      background-color: #fde047;
-      transform: scale(1.04);
-    }
-
-    .dashboard-content {
-      padding: 28px 24px;
-      max-width: 940px;
-      width: 100%;
-      margin: 0 auto;
-    }
-
-    .welcome-card {
-      background: rgba(255, 255, 255, 0.96);
-      padding: 24px;
-      border-radius: 18px;
-      border: 2px solid #fdba74;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
-      margin-bottom: 24px;
-    }
-
-    .welcome-card h2 {
-      margin: 0 0 8px 0;
-      color: #ea580c;
-      font-size: 24px;
-    }
-
-    .welcome-card p {
-      margin: 0;
-      color: #475569;
-      font-size: 15px;
-      line-height: 1.5;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 18px;
-    }
-
-    .stat-card {
-      position: relative;
-      background: rgba(255, 255, 255, 0.96);
-      padding: 24px 20px 20px;
-      border-radius: 16px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    .stat-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 28px rgba(255, 107, 0, 0.28);
-    }
-
-    /* Aksen warna Elemental: Api/Gempa, Halilintar, Taufan */
-    .stat-card:nth-child(1)::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0; height: 6px;
-      background: linear-gradient(90deg, #ff6b00, #facc15);
-    }
-    .stat-card:nth-child(2)::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0; height: 6px;
-      background: linear-gradient(90deg, #0ea5e9, #38bdf8);
-    }
-    .stat-card:nth-child(3)::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0; height: 6px;
-      background: linear-gradient(90deg, #ef4444, #f97316);
-    }
-
-    .stat-card h4 {
-      margin: 0 0 10px 0;
-      color: #ea580c;
-      font-size: 14px;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-    }
-
-    .stat-value {
-      margin: 0 0 8px 0;
-      font-size: 20px;
-      font-weight: 700;
-      color: #0f172a;
     }
 
     .doc-url {
-      font-size: 13px;
+      font-size: 12px;
       color: #64748b;
       word-break: break-all;
       margin: 0 0 14px 0;
@@ -721,7 +323,7 @@
       display: inline-block;
       text-align: center;
       text-decoration: none;
-      background: linear-gradient(135deg, #0284c7, #0f172a);
+      background: linear-gradient(135deg, #0ea5e9, #0369a1);
       color: #ffffff;
       padding: 9px 14px;
       border-radius: 10px;
@@ -740,22 +342,22 @@
 
   <!-- HALAMAN LOGIN -->
   <div class="login-box" id="loginSection">
-    <div class="boboiboy-badge">
+    <div class="hero-badge">
       <!-- Ikon Topi Oranye & Petir BoBoiBoy -->
-      <svg width="76" height="58" viewBox="0 0 76 58" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <svg width="74" height="54" viewBox="0 0 74 54" fill="none" xmlns="http://www.w3.org/2000/svg">
         <!-- Kubah Topi BoBoiBoy -->
-        <path d="M16 36C16 20 25.8 10 38 10C50.2 10 60 20 60 36H16Z" fill="#FF6B00" stroke="#1E293B" stroke-width="2.5"/>
+        <path d="M15 35C15 19.5 24.8 10 37 10C49.2 10 59 19.5 59 35H15Z" fill="#FF6B00" stroke="#1E293B" stroke-width="2.2"/>
         <!-- Garis Hitam Topi -->
-        <path d="M16 34H60" stroke="#1E293B" stroke-width="4"/>
+        <path d="M15 33H59" stroke="#1E293B" stroke-width="3.5"/>
         <!-- Lidah Topi -->
-        <path d="M12 36C12 36 26 42 38 42C50 42 64 36 64 36C64 41 53 46 38 46C23 46 12 41 12 36Z" fill="#334155" stroke="#1E293B" stroke-width="2"/>
+        <path d="M11 35C11 35 25 41 37 41C49 41 63 35 63 35C63 40 52 45 37 45C22 45 11 40 11 35Z" fill="#334155" stroke="#1E293B" stroke-width="2"/>
         <!-- Lambang Petir BoBoiBoy -->
-        <path d="M40 15L31 27H37.5L35 35L45 23H38.5L40 15Z" fill="#FACC15" stroke="#1E293B" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M39 14L30 26H36.5L34 34L44 22H37.5L39 14Z" fill="#FACC15" stroke="#1E293B" stroke-width="1.5" stroke-linejoin="round"/>
       </svg>
     </div>
 
-    <h2>BoBoiBoy Portal</h2>
-    <p class="subtitle">"Waktunya beraksi! Kuasa Elemental siap digunakan ⚡"</p>
+    <h2>BoBoiBoy</h2>
+    <p class="subtitle">"Markas TAPOPS memanggil! Saatnya beraksi dengan Jam Kuasa ⚡"</p>
 
     <form id="loginForm">
       <div class="form-group">
@@ -763,10 +365,10 @@
         <input type="text" id="username" placeholder="Masukkan username..." required>
       </div>
       <div class="form-group">
-        <label for="password">Kata Sandi TAPOPS</label>
-        <input type="password" id="password" placeholder="Masukkan password..." required>
+        <label for="password">Kata Sandi Elemental</label>
+        <input type="password" id="password" placeholder="Masukkan kata sandi..." required>
         <label class="show-pass">
-          <input type="checkbox" id="togglePassword"> Tampilkan password
+          <input type="checkbox" id="togglePassword"> Tampilkan kata sandi
         </label>
       </div>
       <button type="submit" class="btn-login">Aktifkan Jam Kuasa ⚡</button>
@@ -779,39 +381,39 @@
     <nav class="navbar">
       <div class="navbar-brand">
         <span>⚡</span>
-        <h3>TAPOPS — Dasbor BoBoiBoy</h3>
+        <h3>Markas TAPOPS — Dasbor BoBoiBoy</h3>
       </div>
       <button class="btn-logout" id="logoutBtn">Keluar</button>
     </nav>
 
     <main class="dashboard-content">
       <div class="welcome-card">
-        <h2>Selamat datang, <span id="userDisplay">Admin</span>! ⚡🔥</h2>
-        <p>Terbaik! Anda berhasil masuk ke markas utama dasbor Kuasa Elemental.</p>
+        <h2>Selamat datang di Markas TAPOPS, <span id="userDisplay">Admin</span>! ⚡🔥</h2>
+        <p>Jam Kuasa sudah siap! Seperti BoBoiBoy yang siap berubah ke berbagai wujud elemental, berkas lamaran kerjamu tersedia di bawah ini.</p>
       </div>
 
       <div class="stats-grid">
         <div class="stat-card">
           <div>
             <h4>📄 Surat Lamaran Kerja</h4>
-            <p class="doc-url">https://docs.google.com/document/d/10a2fIL46uSqke_NkpNKPclJlp_A_Ti_VQfZF9Sb228Y/edit?usp=drivesdk</p>
+            <p class="doc-url">https://ap.wps.com/cms/docs/d/cbPaee4BUPc4XcYm?sa=601.1074&refer=copylink</p>
           </div>
-          <a href="https://https://docs.google.com/document/d/10a2fIL46uSqke_NkpNKPclJlp_A_Ti_VQfZF9Sb228Y/edit?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="btn-doc">Buka Tautan ⚡</a>
+          <a href="https://ap.wps.com/cms/docs/d/cbPaee4BUPc4XcYm?sa=601.1074&refer=copylink" target="_blank" rel="noopener noreferrer" class="btn-doc">Buka Surat Lamaran ⚡</a>
         </div>
 
         <div class="stat-card">
           <div>
             <h4>📋 Daftar Riwayat Hidup</h4>
-            <p class="doc-url">https://ap.wps.com/cms/docs/d/cbPaepRy47I2vLd4?sa=601.1074&refer=copylink</p>
+            <p class="doc-url">https://ap.wps.com/cms/docs/d/cbPaeoxVO7gn6mlN?sa=601.1074&refer=copylink</p>
           </div>
-          <a href="https://https://ap.wps.com/cms/docs/d/cbPaepRy47I2vLd4?sa=601.1074&refer=copylink" target="_blank" rel="noopener noreferrer" class="btn-doc">Buka Tautan 🌪️</a>
+          <a href="https://ap.wps.com/cms/docs/d/cbPaeoxVO7gn6mlN?sa=601.1074&refer=copylink" target="_blank" rel="noopener noreferrer" class="btn-doc">Buka Riwayat Hidup 🌪️</a>
         </div>
 
         <div class="stat-card">
           <div>
-            <h4>⌚ Status Jam Kuasa</h4>
-            <p class="stat-value">Terbaik! 100%</p>
-            <p class="doc-url">Tetap semangat bersama Ochobot dan geng BoBoiBoy 🔥</p>
+            <h4>⌚ Jam Kuasa BoBoiBoy</h4>
+            <p class="stat-value">Siap Beraksi!</p>
+            <p class="doc-url">Tetap semangat bersama Ochobot menuju pekerjaan impianmu 🔥</p>
           </div>
         </div>
       </div>
@@ -854,7 +456,7 @@
       passwordInput.type = this.checked ? "text" : "password";
     });
 
-    // Proses Login
+    // Proses Login (menggunakan akun suryani / 10112008)
     loginForm.addEventListener("submit", function (e) {
       e.preventDefault();
 
@@ -866,91 +468,7 @@
         tampilkanDasbor(username);
       } else {
         pesan.style.color = "#dc2626";
-        pesan.textContent = "Jam Kuasa gagal diaktifkan! Username atau password salah!";
-      }
-    });
-
-    // Proses Logout
-    logoutBtn.addEventListener("click", function () {
-      localStorage.removeItem("loggedInUser");
-      tampilkanLogin();
-    });
-  </script>
-
-</body>
-</html></p>
-          </div>
-          <a href="https://www.google.com" target="_blank" rel="noopener noreferrer" class="btn-doc">Buka Tautan ⚡</a>
-        </div>
-
-        <div class="stat-card">
-          <div>
-            <h4>📋 Daftar Riwayat Hidup</h4>
-            <p class="doc-url">www.google.com</p>
-          </div>
-          <a href="https://www.google.com" target="_blank" rel="noopener noreferrer" class="btn-doc">Buka Tautan 🌪️</a>
-        </div>
-
-        <div class="stat-card">
-          <div>
-            <h4>⌚ Status Jam Kuasa</h4>
-            <p class="stat-value">Terbaik! 100%</p>
-            <p class="doc-url">Tetap semangat bersama Ochobot dan geng BoBoiBoy 🔥</p>
-          </div>
-        </div>
-      </div>
-    </main>
-  </div>
-
-  <script>
-    const loginSection = document.getElementById("loginSection");
-    const dashboardSection = document.getElementById("dashboardSection");
-    const loginForm = document.getElementById("loginForm");
-    const passwordInput = document.getElementById("password");
-    const togglePassword = document.getElementById("togglePassword");
-    const pesan = document.getElementById("pesan");
-    const userDisplay = document.getElementById("userDisplay");
-    const logoutBtn = document.getElementById("logoutBtn");
-
-    // Fungsi untuk menampilkan dasbor
-    function tampilkanDasbor(username) {
-      loginSection.style.display = "none";
-      dashboardSection.style.display = "flex";
-      userDisplay.textContent = username;
-    }
-
-    // Fungsi untuk kembali ke login
-    function tampilkanLogin() {
-      dashboardSection.style.display = "none";
-      loginSection.style.display = "block";
-      loginForm.reset();
-      pesan.textContent = "";
-    }
-
-    // Cek apakah user sudah login sebelumnya saat halaman dibuka/di-refresh
-    const savedUser = localStorage.getItem("loggedInUser");
-    if (savedUser) {
-      tampilkanDasbor(savedUser);
-    }
-
-    // Toggle tampilkan/sembunyikan password
-    togglePassword.addEventListener("change", function () {
-      passwordInput.type = this.checked ? "text" : "password";
-    });
-
-    // Proses Login
-    loginForm.addEventListener("submit", function (e) {
-      e.preventDefault();
-
-      const username = document.getElementById("username").value.trim();
-      const password = passwordInput.value;
-
-      if (username === "suryani" && password === "10112008") {
-        localStorage.setItem("loggedInUser", username);
-        tampilkanDasbor(username);
-      } else {
-        pesan.style.color = "#dc2626";
-        pesan.textContent = "Jam Kuasa gagal diaktifkan! Username atau password salah!";
+        pesan.textContent = "Ups! Jam Kuasa belum aktif. Username atau password salah!";
       }
     });
 
