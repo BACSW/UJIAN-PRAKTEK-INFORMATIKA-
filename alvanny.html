@@ -3,211 +3,477 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login & Dasbor Sederhana</title>
+  <title>Upin &amp; Ipin - Portal Kampung Durian Runtuh</title>
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap');
+
     * {
       box-sizing: border-box;
-      font-family: Arial, sans-serif;
+      font-family: 'Quicksand', Arial, sans-serif;
     }
+
     body {
-      background-color: #f4f4f9;
+      /* Langit cerah & padang rumput khas Kampung Durian Runtuh */
+      background: linear-gradient(160deg, #7dd3fc 0%, #fef9c3 55%, #86efac 100%);
       margin: 0;
       min-height: 100vh;
       display: flex;
       justify-content: center;
       align-items: center;
+      color: #451a03;
+      position: relative;
+      overflow-x: hidden;
     }
 
+    /* Dekorasi awan cerah di latar belakang */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle at 12% 20%, rgba(255, 255, 255, 0.75) 0%, transparent 18%),
+        radial-gradient(circle at 85% 18%, rgba(255, 255, 255, 0.75) 0%, transparent 20%),
+        radial-gradient(circle at 75% 82%, rgba(255, 255, 255, 0.5) 0%, transparent 22%);
+    }
+
+    h1, h2, h3, .btn-login {
+      font-family: 'Fredoka', Arial, sans-serif;
+    }
 
     /* --- STYLE LOGIN --- */
     .login-box {
-      background: #ffffff;
-      padding: 28px;
-      border-radius: 8px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-      width: 100%;
-      max-width: 340px;
+      position: relative;
+      z-index: 1;
+      background: #fffbeb;
+      padding: 36px 28px 28px;
+      border-radius: 22px;
+      box-shadow: 0 12px 32px rgba(180, 83, 9, 0.18);
+      width: 92%;
+      max-width: 370px;
+      overflow: hidden;
+      border: 3px solid #facc15;
     }
+
+    /* Garis khas Upin (Kuning), Ipin (Biru), & Kampung (Hijau) */
+    .login-box::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 8px;
+      background: linear-gradient(90deg, #facc15 0%, #facc15 35%, #38bdf8 35%, #38bdf8 70%, #4ade80 70%, #4ade80 100%);
+    }
+
+    .twins-badge {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+
     .login-box h2 {
       margin-top: 0;
-      margin-bottom: 20px;
+      margin-bottom: 6px;
       text-align: center;
-      color: #333;
+      color: #b45309;
+      font-size: 26px;
     }
+
+    .subtitle {
+      text-align: center;
+      font-size: 13px;
+      color: #0284c7;
+      font-weight: 700;
+      margin-top: 0;
+      margin-bottom: 22px;
+    }
+
     .form-group {
       margin-bottom: 16px;
     }
+
     .form-group label {
       display: block;
       margin-bottom: 6px;
       font-size: 14px;
-      color: #555;
+      font-weight: 700;
+      color: #78350f;
     }
+
     .form-group input {
       width: 100%;
-      padding: 10px;
-      border: 1px solid #ccc;
-      border-radius: 4px;
+      padding: 11px 14px;
+      border: 2px solid #fcd34d;
+      border-radius: 12px;
       font-size: 14px;
+      background-color: #ffffff;
+      color: #451a03;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
+
+    .form-group input:focus {
+      border-color: #0284c7;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+    }
+
     .show-pass {
       display: flex;
       align-items: center;
       gap: 6px;
       margin-top: 8px;
       font-size: 13px;
-      color: #555;
+      color: #78350f;
       cursor: pointer;
     }
+
     .show-pass input {
       width: auto;
       margin: 0;
+      accent-color: #0284c7;
     }
+
     .btn-login {
       width: 100%;
-      padding: 10px;
-      background-color: #2563eb;
-      color: #fff;
-      border: none;
-      border-radius: 4px;
-      font-size: 15px;
+      padding: 12px;
+      background: linear-gradient(135deg, #facc15, #f59e0b);
+      color: #78350f;
+      border: 2px solid #d97706;
+      border-bottom: 5px solid #b45309;
+      border-radius: 14px;
+      font-size: 16px;
+      letter-spacing: 0.4px;
       cursor: pointer;
+      box-shadow: 0 5px 15px rgba(217, 119, 6, 0.25);
+      transition: transform 0.15s, box-shadow 0.2s;
     }
+
     .btn-login:hover {
-      background-color: #1d4ed8;
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, #fde047, #fbbf24);
     }
+
+    .btn-login:active {
+      transform: translateY(1px);
+      border-bottom-width: 3px;
+    }
+
     #pesan {
       margin-top: 14px;
       text-align: center;
-      font-size: 14px;
-      font-weight: bold;
+      font-size: 13px;
+      font-weight: 700;
     }
 
-
-    /* --- STYLE DASBOR --- */
+    /* --- STYLE DASBOR UPIN & IPIN --- */
     .dashboard-container {
+      position: relative;
+      z-index: 1;
       display: none; /* Disembunyikan sebelum login */
       width: 100%;
       min-height: 100vh;
       flex-direction: column;
     }
+
     .navbar {
-      background-color: #1e293b;
+      background: linear-gradient(90deg, #0284c7, #0ea5e9);
       color: #fff;
       padding: 16px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      position: relative;
+      box-shadow: 0 4px 16px rgba(2, 132, 199, 0.22);
     }
+
+    /* Garis kuning & hijau di bawah navbar */
+    .navbar::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #facc15, #fbbf24, #4ade80, #38bdf8);
+    }
+
+    .navbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
     .navbar h3 {
       margin: 0;
-      font-size: 18px;
+      font-size: 20px;
+      color: #fef08a;
+      letter-spacing: 0.4px;
+      text-shadow: 1px 1px 0 #0369a1;
     }
+
     .btn-logout {
       background-color: #ef4444;
-      color: #fff;
-      border: none;
-      padding: 8px 14px;
-      border-radius: 4px;
+      color: #ffffff;
+      border: 2px solid #b91c1c;
+      border-bottom: 4px solid #991b1b;
+      padding: 8px 16px;
+      border-radius: 20px;
       cursor: pointer;
-      font-size: 14px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: transform 0.15s, background-color 0.2s;
     }
+
     .btn-logout:hover {
       background-color: #dc2626;
+      transform: scale(1.04);
     }
+
     .dashboard-content {
-      padding: 24px;
-      max-width: 900px;
+      padding: 28px 24px;
+      max-width: 940px;
       width: 100%;
       margin: 0 auto;
     }
+
     .welcome-card {
-      background: #fff;
-      padding: 20px;
-      border-radius: 8px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-      margin-bottom: 20px;
-    }
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      background: rgba(255, 251, 235, 0.96);
+      padding: 24px;
+      border-radius: 20px;
+      border: 3px solid #facc15;
+      box-shadow: 0 8px 24px rgba(180, 83, 9, 0.12);
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
       gap: 16px;
     }
-    .stat-card {
-      background: #fff;
-      padding: 20px;
-      border-radius: 8px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-    }
-    .stat-card h4 {
+
+    .welcome-card h2 {
       margin: 0 0 8px 0;
-      color: #64748b;
-      font-size: 14px;
-    }
-    .stat-card p {
-      margin: 0;
+      color: #b45309;
       font-size: 24px;
-      font-weight: bold;
-      color: #0f172a;
+    }
+
+    .welcome-card p {
+      margin: 0;
+      color: #78350f;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+    }
+
+    .stat-card {
+      position: relative;
+      background: rgba(255, 255, 255, 0.96);
+      padding: 24px 20px 20px;
+      border-radius: 18px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 26px rgba(180, 83, 9, 0.16);
+    }
+
+    /* Aksen warna karakter Upin, Ipin, & Kampung */
+    .stat-card:nth-child(1) { border: 2px solid #fde047; }
+    .stat-card:nth-child(1)::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 7px;
+      background: linear-gradient(90deg, #facc15, #f59e0b);
+    }
+
+    .stat-card:nth-child(2) { border: 2px solid #7dd3fc; }
+    .stat-card:nth-child(2)::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 7px;
+      background: linear-gradient(90deg, #38bdf8, #0284c7);
+    }
+
+    .stat-card:nth-child(3) { border: 2px solid #86efac; }
+    .stat-card:nth-child(3)::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 7px;
+      background: linear-gradient(90deg, #4ade80, #16a34a);
+    }
+
+    .stat-card h4 {
+      margin: 0 0 10px 0;
+      color: #b45309;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .stat-card:nth-child(2) h4 { color: #0369a1; }
+    .stat-card:nth-child(3) h4 { color: #15803d; }
+
+    .stat-value {
+      margin: 0 0 8px 0;
+      font-size: 20px;
+      font-weight: 700;
+      color: #451a03;
+    }
+
+    .doc-url {
+      font-size: 12px;
+      color: #78716c;
+      word-break: break-all;
+      margin: 0 0 14px 0;
+      line-height: 1.4;
+    }
+
+    .btn-doc {
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      background: linear-gradient(135deg, #facc15, #f59e0b);
+      color: #78350f;
+      border-bottom: 3px solid #b45309;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+
+    .stat-card:nth-child(2) .btn-doc {
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      color: #ffffff;
+      border-bottom: 3px solid #0369a1;
+    }
+
+    .btn-doc:hover {
+      opacity: 0.94;
+      transform: scale(1.02);
     }
   </style>
 </head>
 <body>
 
-
   <!-- HALAMAN LOGIN -->
   <div class="login-box" id="loginSection">
-    <h2>Login</h2>
+    <div class="twins-badge">
+      <!-- Ikon Upin (Kuning + 1 Helai Rambut) -->
+      <svg width="56" height="64" viewBox="0 0 60 70" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Upin">
+        <path d="M30 8 C35 2, 26 2, 30 14" stroke="#1f2937" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="30" cy="28" r="16" fill="#fed7aa" stroke="#d97706" stroke-width="2"/>
+        <circle cx="24" cy="26" r="2.2" fill="#1f2937"/>
+        <circle cx="36" cy="26" r="2.2" fill="#1f2937"/>
+        <path d="M24 33 Q30 39 36 33" stroke="#9a3412" stroke-width="2" stroke-linecap="round"/>
+        <path d="M16 46 Q30 42 44 46 L47 66 L13 66 Z" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+        <text x="30" y="61" text-anchor="middle" font-size="13" font-weight="bold" fill="#854d0e">U</text>
+      </svg>
+      <!-- Ikon Ipin (Biru + Botak) -->
+      <svg width="56" height="64" viewBox="0 0 60 70" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Ipin">
+        <circle cx="30" cy="28" r="16" fill="#fed7aa" stroke="#d97706" stroke-width="2"/>
+        <circle cx="24" cy="26" r="2.2" fill="#1f2937"/>
+        <circle cx="36" cy="26" r="2.2" fill="#1f2937"/>
+        <path d="M24 33 Q30 39 36 33" stroke="#9a3412" stroke-width="2" stroke-linecap="round"/>
+        <path d="M16 46 Q30 42 44 46 L47 66 L13 66 Z" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>
+        <text x="30" y="61" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">I</text>
+      </svg>
+    </div>
+
+    <h2>Upin &amp; Ipin</h2>
+    <p class="subtitle">"Kampung Durian Runtuh memanggil! Betul, betul, betul! 🍗"</p>
+
     <form id="loginForm">
       <div class="form-group">
-        <label for="username">Username</label>
-        <input type="text" id="username" placeholder="Masukkan: admin" required>
+        <label for="username">Nama Sahabat (Username)</label>
+        <input type="text" id="username" placeholder="Masukkan username..." required>
       </div>
       <div class="form-group">
-        <label for="password">Password</label>
-        <input type="password" id="password" placeholder="Masukkan: 12345" required>
+        <label for="password">Kata Sandi Kampung</label>
+        <input type="password" id="password" placeholder="Masukkan kata sandi..." required>
         <label class="show-pass">
-          <input type="checkbox" id="togglePassword"> Tampilkan password
+          <input type="checkbox" id="togglePassword"> Tampilkan kata sandi
         </label>
       </div>
-      <button type="submit" class="btn-login">Masuk</button>
+      <button type="submit" class="btn-login">Masuk Kampung! 🏡</button>
       <p id="pesan"></p>
     </form>
   </div>
 
-
   <!-- HALAMAN DASBOR -->
   <div class="dashboard-container" id="dashboardSection">
     <nav class="navbar">
-      <h3>Dasbor Aplikasi</h3>
-      <button class="btn-logout" id="logoutBtn">Keluar</button>
+      <div class="navbar-brand">
+        <span>🏡</span>
+        <h3>Kampung Durian Runtuh — Dasbor Upin &amp; Ipin</h3>
+      </div>
+      <button class="btn-logout" id="logoutBtn">Balik Dulu</button>
     </nav>
-
 
     <main class="dashboard-content">
       <div class="welcome-card">
-        <h2>Selamat datang, <span id="userDisplay">Admin</span>!</h2>
-        <p>Anda berhasil masuk ke halaman utama dasbor.</p>
+        <div>
+          <h2>Selamat datang di Kampung Durian Runtuh, <span id="userDisplay">Admin</span>! 🎉</h2>
+          <p>Ayam goreng Opah sudah siap! Seperti Upin &amp; Ipin yang selalu semangat, berkas lamaran kerjamu tersedia di bawah ini.</p>
+        </div>
+        <div class="twins-badge" style="margin-bottom: 0;">
+          <svg width="44" height="52" viewBox="0 0 60 70" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Upin">
+            <path d="M30 8 C35 2, 26 2, 30 14" stroke="#1f2937" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="30" cy="28" r="16" fill="#fed7aa" stroke="#d97706" stroke-width="2"/>
+            <circle cx="24" cy="26" r="2.2" fill="#1f2937"/>
+            <circle cx="36" cy="26" r="2.2" fill="#1f2937"/>
+            <path d="M24 33 Q30 39 36 33" stroke="#9a3412" stroke-width="2" stroke-linecap="round"/>
+            <path d="M16 46 Q30 42 44 46 L47 66 L13 66 Z" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+          </svg>
+          <svg width="44" height="52" viewBox="0 0 60 70" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Ipin">
+            <circle cx="30" cy="28" r="16" fill="#fed7aa" stroke="#d97706" stroke-width="2"/>
+            <circle cx="24" cy="26" r="2.2" fill="#1f2937"/>
+            <circle cx="36" cy="26" r="2.2" fill="#1f2937"/>
+            <path d="M24 33 Q30 39 36 33" stroke="#9a3412" stroke-width="2" stroke-linecap="round"/>
+            <path d="M16 46 Q30 42 44 46 L47 66 L13 66 Z" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>
+          </svg>
+        </div>
       </div>
-
 
       <div class="stats-grid">
         <div class="stat-card">
-          <h4>surat lamaran kerja</h4>
-          <p>www.google.com</p>
+          <div>
+            <h4>📄 Surat Lamaran Kerja</h4>
+            <p class="doc-url">https://docs.google.com/document/d/1-b8xRtqmYZUt3ecjFZIomnZpxE5lsa5R0Gx2KRWkXfY/edit?usp=drivesdk</p>
+          </div>
+          <a href="https://docs.google.com/document/d/1-b8xRtqmYZUt3ecjFZIomnZpxE5lsa5R0Gx2KRWkXfY/edit?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="btn-doc">Buka Surat Lamaran 🍗</a>
         </div>
+
         <div class="stat-card">
-          <h4>daftar riwayat hidup</h4>
-          <p>www.google.com</p>
+          <div>
+            <h4>📋 Daftar Riwayat Hidup</h4>
+            <p class="doc-url">https://docs.google.com/presentation/d/18f9Zz7G7zJUtJWC8YLo1NJAz8bQvkvZ4ag0Y2edhLZU/edit?usp=drivesdk</p>
+          </div>
+          <a href="https://docs.google.com/presentation/d/18f9Zz7G7zJUtJWC8YLo1NJAz8bQvkvZ4ag0Y2edhLZU/edit?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="btn-doc">Buka Riwayat Hidup 🎒</a>
         </div>
+
         <div class="stat-card">
-          <h4>-</h4>
-          <p>-</p>
+          <div>
+            <h4>🍈 Tadika Mesra &amp; Semangat</h4>
+            <p class="stat-value">Betul, Betul, Betul!</p>
+            <p class="doc-url">Tetap semangat bersama Upin &amp; Ipin menuju pekerjaan impianmu 💛💙</p>
+          </div>
         </div>
       </div>
     </main>
   </div>
-
 
   <script>
     const loginSection = document.getElementById("loginSection");
@@ -219,14 +485,12 @@
     const userDisplay = document.getElementById("userDisplay");
     const logoutBtn = document.getElementById("logoutBtn");
 
-
     // Fungsi untuk menampilkan dasbor
     function tampilkanDasbor(username) {
       loginSection.style.display = "none";
       dashboardSection.style.display = "flex";
       userDisplay.textContent = username;
     }
-
 
     // Fungsi untuk kembali ke login
     function tampilkanLogin() {
@@ -236,38 +500,32 @@
       pesan.textContent = "";
     }
 
-
     // Cek apakah user sudah login sebelumnya saat halaman dibuka/di-refresh
     const savedUser = localStorage.getItem("loggedInUser");
     if (savedUser) {
       tampilkanDasbor(savedUser);
     }
 
-
     // Toggle tampilkan/sembunyikan password
     togglePassword.addEventListener("change", function () {
       passwordInput.type = this.checked ? "text" : "password";
     });
 
-
-    // Proses Login
+    // Proses Login (tetap menggunakan akun Choerunnisa / 10112008)
     loginForm.addEventListener("submit", function (e) {
       e.preventDefault();
-
 
       const username = document.getElementById("username").value.trim();
       const password = passwordInput.value;
 
-
-      if (username === "vanny" && password === "10112008") {
+      if (username === "Choerunnisa" && password === "10112008") {
         localStorage.setItem("loggedInUser", username);
         tampilkanDasbor(username);
       } else {
-        pesan.style.color = "red";
-        pesan.textContent = "Username atau password salah!";
+        pesan.style.color = "#dc2626";
+        pesan.textContent = "Alamak! Username atau password salah, Kak Ros marah nanti!";
       }
     });
-
 
     // Proses Logout
     logoutBtn.addEventListener("click", function () {
@@ -275,7 +533,6 @@
       tampilkanLogin();
     });
   </script>
-
 
 </body>
 </html>
