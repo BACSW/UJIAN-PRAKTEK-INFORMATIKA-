@@ -3,213 +3,478 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login & Dasbor Sederhana</title>
+  <title>BoBoiBoy Es - Portal & Markas Elemental</title>
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap');
+
     * {
       box-sizing: border-box;
-      font-family: Arial, sans-serif;
+      font-family: 'Quicksand', Arial, sans-serif;
     }
+
     body {
-      background-color: #f4f4f9;
+      /* Langit malam gletser & aura biru es khas BoBoiBoy Es */
+      background: radial-gradient(circle at top, #0ea5e9 0%, #0369a1 38%, #082f49 78%, #020617 100%);
       margin: 0;
       min-height: 100vh;
       display: flex;
       justify-content: center;
       align-items: center;
+      color: #f0f9ff;
+      position: relative;
+      overflow-x: hidden;
     }
 
+    /* Efek butiran salju & kristal es melayang */
+    .snow-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
 
-    /* --- STYLE LOGIN --- */
+    .snowflake {
+      position: absolute;
+      top: -20px;
+      color: rgba(224, 242, 254, 0.78);
+      user-select: none;
+      animation: fall linear infinite;
+      text-shadow: 0 0 8px #38bdf8;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.9; }
+      90% { opacity: 0.9; }
+      100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+    }
+
+    h1, h2, h3, .btn-login {
+      font-family: 'Fredoka', Arial, sans-serif;
+    }
+
+    /* --- STYLE LOGIN BOBOIBOY ES --- */
     .login-box {
-      background: #ffffff;
-      padding: 28px;
-      border-radius: 8px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-      width: 100%;
-      max-width: 340px;
+      position: relative;
+      z-index: 1;
+      background: rgba(12, 74, 110, 0.6);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: 36px 28px 28px;
+      border-radius: 22px;
+      box-shadow: 0 12px 36px rgba(56, 189, 248, 0.28), inset 0 0 18px rgba(186, 230, 253, 0.12);
+      width: 92%;
+      max-width: 370px;
+      overflow: hidden;
+      border: 2px solid rgba(125, 211, 252, 0.5);
     }
+
+    /* Garis kristal es di bagian atas kotak login */
+    .login-box::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 8px;
+      background: linear-gradient(90deg, #0284c7, #38bdf8, #bae6fd, #38bdf8, #0284c7);
+    }
+
+    .ice-badge {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .ice-badge svg {
+      filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.85));
+      animation: floatIce 3s ease-in-out infinite;
+    }
+
+    @keyframes floatIce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
     .login-box h2 {
       margin-top: 0;
-      margin-bottom: 20px;
+      margin-bottom: 6px;
       text-align: center;
-      color: #333;
+      color: #e0f2fe;
+      font-size: 26px;
+      text-shadow: 0 0 12px rgba(56, 189, 248, 0.7);
     }
+
+    .subtitle {
+      text-align: center;
+      font-size: 13px;
+      color: #7dd3fc;
+      margin-top: 0;
+      margin-bottom: 22px;
+    }
+
     .form-group {
       margin-bottom: 16px;
     }
+
     .form-group label {
       display: block;
       margin-bottom: 6px;
       font-size: 14px;
-      color: #555;
+      font-weight: 700;
+      color: #bae6fd;
     }
+
     .form-group input {
       width: 100%;
-      padding: 10px;
-      border: 1px solid #ccc;
-      border-radius: 4px;
+      padding: 11px 14px;
+      border: 2px solid rgba(125, 211, 252, 0.4);
+      border-radius: 12px;
       font-size: 14px;
+      background-color: rgba(8, 47, 73, 0.72);
+      color: #f0f9ff;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
+
+    .form-group input::placeholder {
+      color: rgba(186, 230, 253, 0.5);
+    }
+
+    .form-group input:focus {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
+    }
+
     .show-pass {
       display: flex;
       align-items: center;
       gap: 6px;
       margin-top: 8px;
       font-size: 13px;
-      color: #555;
+      color: #bae6fd;
       cursor: pointer;
     }
+
     .show-pass input {
       width: auto;
       margin: 0;
+      accent-color: #38bdf8;
     }
+
     .btn-login {
       width: 100%;
-      padding: 10px;
-      background-color: #2563eb;
-      color: #fff;
-      border: none;
-      border-radius: 4px;
-      font-size: 15px;
+      padding: 12px;
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      color: #ffffff;
+      border: 1px solid #7dd3fc;
+      border-radius: 14px;
+      font-size: 16px;
+      letter-spacing: 0.4px;
       cursor: pointer;
+      box-shadow: 0 5px 18px rgba(14, 165, 233, 0.4);
+      transition: transform 0.15s, box-shadow 0.2s;
     }
+
     .btn-login:hover {
-      background-color: #1d4ed8;
+      transform: translateY(-2px);
+      box-shadow: 0 7px 24px rgba(56, 189, 248, 0.65);
     }
+
     #pesan {
       margin-top: 14px;
       text-align: center;
-      font-size: 14px;
-      font-weight: bold;
+      font-size: 13px;
+      font-weight: 700;
+      min-height: 18px;
     }
 
-
-    /* --- STYLE DASBOR --- */
+    /* --- STYLE DASBOR BOBOIBOY ES --- */
     .dashboard-container {
+      position: relative;
+      z-index: 1;
       display: none; /* Disembunyikan sebelum login */
       width: 100%;
       min-height: 100vh;
       flex-direction: column;
     }
+
     .navbar {
-      background-color: #1e293b;
-      color: #fff;
+      background: rgba(8, 47, 73, 0.85);
+      backdrop-filter: blur(12px);
+      color: #e0f2fe;
       padding: 16px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      position: relative;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
     }
+
+    /* Garis kristal es di bawah navbar */
+    .navbar::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #0284c7, #38bdf8, #e0f2fe, #38bdf8, #0284c7);
+    }
+
+    .navbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
     .navbar h3 {
       margin: 0;
-      font-size: 18px;
+      font-size: 20px;
+      letter-spacing: 0.4px;
+      text-shadow: 0 0 10px rgba(56, 189, 248, 0.65);
     }
+
     .btn-logout {
-      background-color: #ef4444;
-      color: #fff;
+      background-color: #38bdf8;
+      color: #082f49;
       border: none;
-      padding: 8px 14px;
-      border-radius: 4px;
+      padding: 8px 16px;
+      border-radius: 20px;
       cursor: pointer;
-      font-size: 14px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: transform 0.15s, background-color 0.2s;
     }
+
     .btn-logout:hover {
-      background-color: #dc2626;
+      background-color: #7dd3fc;
+      transform: scale(1.04);
     }
+
     .dashboard-content {
-      padding: 24px;
-      max-width: 900px;
+      padding: 28px 24px;
+      max-width: 940px;
       width: 100%;
       margin: 0 auto;
     }
+
     .welcome-card {
-      background: #fff;
-      padding: 20px;
-      border-radius: 8px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-      margin-bottom: 20px;
+      background: rgba(12, 74, 110, 0.6);
+      backdrop-filter: blur(12px);
+      padding: 24px;
+      border-radius: 20px;
+      border: 2px solid rgba(125, 211, 252, 0.45);
+      box-shadow: 0 8px 24px rgba(14, 165, 233, 0.25);
+      margin-bottom: 24px;
     }
+
+    .welcome-card h2 {
+      margin: 0 0 8px 0;
+      color: #f0f9ff;
+      font-size: 24px;
+    }
+
+    .welcome-card h2 span {
+      color: #38bdf8;
+      text-shadow: 0 0 10px rgba(56, 189, 248, 0.7);
+    }
+
+    .welcome-card p {
+      margin: 0;
+      color: #bae6fd;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
     }
+
     .stat-card {
-      background: #fff;
-      padding: 20px;
-      border-radius: 8px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      position: relative;
+      background: rgba(8, 47, 73, 0.72);
+      backdrop-filter: blur(10px);
+      padding: 24px 20px 20px;
+      border-radius: 18px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
     }
+
+    .stat-card:hover {
+      transform: translateY(-4px);
+      border-color: #7dd3fc;
+      box-shadow: 0 10px 26px rgba(56, 189, 248, 0.35);
+    }
+
+    /* Aksen gradasi es di atas tiap kartu */
+    .stat-card:nth-child(1)::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 6px;
+      background: linear-gradient(90deg, #38bdf8, #bae6fd);
+    }
+    .stat-card:nth-child(2)::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 6px;
+      background: linear-gradient(90deg, #0284c7, #38bdf8);
+    }
+    .stat-card:nth-child(3)::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 6px;
+      background: linear-gradient(90deg, #7dd3fc, #0ea5e9);
+    }
+
     .stat-card h4 {
-      margin: 0 0 8px 0;
-      color: #64748b;
+      margin: 0 0 10px 0;
+      color: #7dd3fc;
       font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
     }
-    .stat-card p {
-      margin: 0;
-      font-size: 24px;
-      font-weight: bold;
-      color: #0f172a;
+
+    .stat-value {
+      margin: 0 0 8px 0;
+      font-size: 20px;
+      font-weight: 700;
+      color: #f0f9ff;
+    }
+
+    .doc-url {
+      font-size: 12px;
+      color: #bae6fd;
+      word-break: break-all;
+      margin: 0 0 14px 0;
+      line-height: 1.4;
+      opacity: 0.85;
+    }
+
+    .btn-doc {
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      color: #ffffff;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid rgba(186, 230, 253, 0.4);
+      transition: opacity 0.2s, transform 0.15s, box-shadow 0.2s;
+    }
+
+    .btn-doc:hover {
+      opacity: 0.95;
+      transform: scale(1.02);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.55);
     }
   </style>
 </head>
 <body>
 
+  <!-- EFEK SALJU ELEMENTAL ES -->
+  <div class="snow-container" id="snowContainer"></div>
 
   <!-- HALAMAN LOGIN -->
   <div class="login-box" id="loginSection">
-    <h2>Login</h2>
+    <div class="ice-badge">
+      <!-- Ikon Kristal Es BoBoiBoy Es -->
+      <svg width="64" height="64" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="50,5 62,38 95,50 62,62 50,95 38,62 5,50 38,38" fill="#38bdf8" stroke="#e0f2fe" stroke-width="3"/>
+        <polygon points="50,20 57,43 80,50 57,57 50,80 43,57 20,50 43,43" fill="#e0f2fe"/>
+        <circle cx="50" cy="50" r="8" fill="#0284c7"/>
+      </svg>
+    </div>
+
+    <h2>BoBoiBoy Es</h2>
+    <p class="subtitle">"Tenang dan dingin... Kuasa Elemental Es siap beraksi! ❄"</p>
+
     <form id="loginForm">
       <div class="form-group">
         <label for="username">Username</label>
-        <input type="text" id="username" placeholder="Masukkan: admin" required>
+        <input type="text" id="username" placeholder="Masukkan username..." required>
       </div>
       <div class="form-group">
         <label for="password">Password</label>
-        <input type="password" id="password" placeholder="Masukkan: 12345" required>
+        <input type="password" id="password" placeholder="Masukkan password..." required>
         <label class="show-pass">
           <input type="checkbox" id="togglePassword"> Tampilkan password
         </label>
       </div>
-      <button type="submit" class="btn-login">Masuk</button>
+      <button type="submit" class="btn-login">Aktifkan Kuasa Es ❄</button>
       <p id="pesan"></p>
     </form>
   </div>
 
-
   <!-- HALAMAN DASBOR -->
   <div class="dashboard-container" id="dashboardSection">
     <nav class="navbar">
-      <h3>Dasbor Aplikasi</h3>
+      <div class="navbar-brand">
+        <span>❄</span>
+        <h3>Markas Elemental — BoBoiBoy Es</h3>
+      </div>
       <button class="btn-logout" id="logoutBtn">Keluar</button>
     </nav>
 
-
     <main class="dashboard-content">
       <div class="welcome-card">
-        <h2>Selamat datang, <span id="userDisplay">Admin</span>!</h2>
-        <p>Anda berhasil masuk ke halaman utama dasbor.</p>
+        <h2>Selamat datang di Markas Es, <span id="userDisplay">Admin</span>! ❄✨</h2>
+        <p>Tetap tenang dan dingin seperti BoBoiBoy Es! Berkas lamaran kerja dan daftar riwayat hidupmu sudah siap di bawah ini.</p>
       </div>
-
 
       <div class="stats-grid">
         <div class="stat-card">
-          <h4>surat lamaran kerja</h4>
-          <p>www.google.com</p>
+          <div>
+            <h4>📄 Surat Lamaran Kerja</h4>
+            <p class="doc-url">https://docs.google.com/document/d/1Pl0ZNy5tBKCC9Rn3VddsC2TLP_vhYsxe/edit?usp=drivesdk&ouid=107054088317179414058&rtpof=true&sd=true</p>
+          </div>
+          <a href="https://docs.google.com/document/d/1Pl0ZNy5tBKCC9Rn3VddsC2TLP_vhYsxe/edit?usp=drivesdk&ouid=107054088317179414058&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" class="btn-doc">Buka Surat Lamaran ❄</a>
         </div>
+
         <div class="stat-card">
-          <h4>daftar riwayat hidup</h4>
-          <p>www.google.com</p>
+          <div>
+            <h4>📋 Daftar Riwayat Hidup</h4>
+            <p class="doc-url">https://docs.google.com/presentation/d/1MaKAi3ewV7KtN9V1xtOHIY3sLW8osW29/edit?usp=drivesdk&ouid=107054088317179414058&rtpof=true&sd=true</p>
+          </div>
+          <a href="https://docs.google.com/presentation/d/1MaKAi3ewV7KtN9V1xtOHIY3sLW8osW29/edit?usp=drivesdk&ouid=107054088317179414058&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" class="btn-doc">Buka Riwayat Hidup 🧊</a>
         </div>
+
         <div class="stat-card">
-          <h4>-</h4>
-          <p>-</p>
+          <div>
+            <h4>🧊 Status Elemental Es</h4>
+            <p class="stat-value">Siap Beraksi!</p>
+            <p class="doc-url">Tetap fokus dengan kepala dingin menuju pekerjaan impianmu ❄</p>
+          </div>
         </div>
       </div>
     </main>
   </div>
 
-
   <script>
+    // Efek butiran salju
+    const snowContainer = document.getElementById("snowContainer");
+    const snowSymbols = ["❄", "❅", "❆", "•"];
+    for (let i = 0; i < 35; i++) {
+      const flake = document.createElement("span");
+      flake.classList.add("snowflake");
+      flake.textContent = snowSymbols[Math.floor(Math.random() * snowSymbols.length)];
+      flake.style.left = Math.random() * 100 + "vw";
+      flake.style.fontSize = (Math.random() * 14 + 10) + "px";
+      flake.style.animationDuration = (Math.random() * 6 + 5) + "s";
+      flake.style.animationDelay = (Math.random() * 5) + "s";
+      snowContainer.appendChild(flake);
+    }
+
     const loginSection = document.getElementById("loginSection");
     const dashboardSection = document.getElementById("dashboardSection");
     const loginForm = document.getElementById("loginForm");
@@ -219,14 +484,12 @@
     const userDisplay = document.getElementById("userDisplay");
     const logoutBtn = document.getElementById("logoutBtn");
 
-
     // Fungsi untuk menampilkan dasbor
     function tampilkanDasbor(username) {
       loginSection.style.display = "none";
       dashboardSection.style.display = "flex";
       userDisplay.textContent = username;
     }
-
 
     // Fungsi untuk kembali ke login
     function tampilkanLogin() {
@@ -236,38 +499,32 @@
       pesan.textContent = "";
     }
 
-
     // Cek apakah user sudah login sebelumnya saat halaman dibuka/di-refresh
     const savedUser = localStorage.getItem("loggedInUser");
     if (savedUser) {
       tampilkanDasbor(savedUser);
     }
 
-
     // Toggle tampilkan/sembunyikan password
     togglePassword.addEventListener("change", function () {
       passwordInput.type = this.checked ? "text" : "password";
     });
 
-
-    // Proses Login
+    // Proses Login (tetap menggunakan akun shopiani / 10112008)
     loginForm.addEventListener("submit", function (e) {
       e.preventDefault();
 
-
       const username = document.getElementById("username").value.trim();
       const password = passwordInput.value;
-
 
       if (username === "shopiani" && password === "10112008") {
         localStorage.setItem("loggedInUser", username);
         tampilkanDasbor(username);
       } else {
-        pesan.style.color = "red";
-        pesan.textContent = "Username atau password salah!";
+        pesan.style.color = "#fca5a5";
+        pesan.textContent = "❄ Gerbang Es terkunci! Username atau password salah!";
       }
     });
-
 
     // Proses Logout
     logoutBtn.addEventListener("click", function () {
@@ -275,7 +532,6 @@
       tampilkanLogin();
     });
   </script>
-
 
 </body>
 </html>
